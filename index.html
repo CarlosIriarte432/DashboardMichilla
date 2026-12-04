@@ -1136,32 +1136,79 @@
     }
 
    // =========================================================================
-    // 3. AUTENTICACIÓN SIMULADA Y NAVEGACIÓN
+    // 3. AUTENTICACIÓN SIMULADA Y NAVEGACIÓN (CONTROL DE ACCESO POR CORREO)
     // =========================================================================
+    const ALLOWED_USERS = {
+      'chirmas@haldeman.cl': {
+        passwords: ['chirmas123', 'chirmas1234'],
+        role: 'client',
+        name: 'Cliente: HMC Michilla',
+        avatar: 'CH'
+      },
+      'jsoto@haldeman.cl': {
+        passwords: ['jsoto123', 'jsoto1234'],
+        role: 'client',
+        name: 'Cliente: HMC Michilla',
+        avatar: 'JS'
+      },
+      'dap@sae.cl': {
+        passwords: ['dap123', 'dap1234'],
+        role: 'admin',
+        name: 'Admin: Transportes SAE',
+        avatar: 'DA'
+      }
+    };
+
+    // Autocompletar correo sugerido al cambiar el selector de perfil
     document.getElementById('profileSelect').addEventListener('change', (e) => {
       const emailInput = document.getElementById('loginEmail');
+      const passInput = document.getElementById('loginPassword');
       if (e.target.value === 'admin') {
-        emailInput.value = 'gestion.kpi@transportessae.cl';
+        emailInput.value = 'dap@sae.cl';
       } else {
-        emailInput.value = 'operaciones@hmcmichilla.cl';
+        emailInput.value = 'chirmas@haldeman.cl';
       }
+      passInput.value = '';
     });
 
     document.getElementById('loginForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const btn = document.getElementById('loginSubmitBtn');
       const loader = document.getElementById('loginLoader');
-      const profile = document.getElementById('profileSelect').value;
-      const email = document.getElementById('loginEmail').value;
+      const selectedProfile = document.getElementById('profileSelect').value;
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value.trim();
 
+      const user = ALLOWED_USERS[email];
+
+      // 1. Validar que el correo esté autorizado
+      if (!user) {
+        showToast('Acceso denegado: correo no autorizado', 'warning');
+        return;
+      }
+
+      // 2. Validar contraseña
+      if (!user.passwords.includes(password)) {
+        showToast('Contraseña incorrecta', 'warning');
+        return;
+      }
+
+      // 3. Validar que el perfil seleccionado corresponda al dominio del usuario
+      if (user.role !== selectedProfile) {
+        const perfilCorrecto = user.role === 'admin' ? 'Admin Transportes SAE' : 'Cliente HMC Michilla';
+        showToast(`Este correo solo tiene acceso al perfil "${perfilCorrecto}"`, 'warning');
+        return;
+      }
+
+      // Acceso concedido
       btn.disabled = true;
       btn.classList.add('opacity-70', 'cursor-not-allowed');
       loader.classList.remove('hidden');
 
       setTimeout(() => {
-        document.getElementById('userNameBadge').textContent = profile === 'admin' ? 'Admin: Transportes SAE' : 'Cliente: HMC Michilla';
+        document.getElementById('userNameBadge').textContent = user.name;
         document.getElementById('userRoleBadge').textContent = email;
-        document.getElementById('userAvatar').textContent = profile === 'admin' ? 'SAE' : 'HM';
+        document.getElementById('userAvatar').textContent = user.avatar;
 
         document.getElementById('loginScreen').classList.add('hidden');
         document.getElementById('appShell').classList.remove('hidden');
@@ -1171,13 +1218,14 @@
         loader.classList.add('hidden');
 
         switchView('activacion');
-        showToast('Sesión iniciada correctamente', 'success');
-      }, 750);
+        showToast(`Bienvenido, ${email}`, 'success');
+      }, 600);
     });
 
     function logout() {
       document.getElementById('appShell').classList.add('hidden');
       document.getElementById('loginScreen').classList.remove('hidden');
+      document.getElementById('loginPassword').value = '';
       toggleMobileSidebar(false);
       showToast('Sesión cerrada', 'info');
     }
