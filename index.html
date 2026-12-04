@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HMC Michilla • Portal KPI | Transportes SAE</title>
+
+  <!-- Tipografía Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            saeNavy: '#003057',
+            saeBlue: '#2563EB',
+            saeDark: '#0F172A',
+            saeBg: '#F8FAFC',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Scrollbar sutil y corporativa */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Transiciones suaves de vistas */
+    .view-section {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 font-sans antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- TOAST DE NOTIFICACIONES (SIN ALERTAS NATIVAS)                         -->
+  <!-- ===================================================================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. PANTALLA DE LOGIN (AUTENTICACIÓN SIMULADA)                         -->
+  <!-- ===================================================================== -->
+  <div id="loginScreen" class="min-h-screen w-full flex flex-col lg:flex-row bg-[#0F172A]">
+    <!-- Panel Izquierdo Corporativo -->
+    <div class="relative lg:w-7/12 bg-gradient-to-br from-[#003057] via-[#07213d] to-[#0F172A] text-white p-8 sm:p-12 lg:p-16 flex flex-col justify-between overflow-hidden">
+      <!-- Decoración geométrica sutil -->
+      <div class="absolute -top-24 -left-24 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 right-0 w-[30rem] h-[30rem] bg-cyan-400/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <!-- Header Logos -->
+      <div class="relative z-10 flex items-center justify-between flex-wrap gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center backdrop-blur-md">
+            <i data-lucide="truck" class="w-6 h-6 text-blue-400"></i>
+          </div>
+          <div>
+            <div class="text-lg font-extrabold tracking-tight leading-none">TRANSPORTES SAE</div>
+            <div class="text-[11px] uppercase tracking-[0.2em] text-blue-300 font-semibold mt-0.5">Ecosistema Digital</div>
+          </div>
+        </div>
+        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-blue-100">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Acceso Web Directo • Sin Licencias Power BI
+        </span>
+      </div>
+
+      <!-- Mensaje Principal -->
+      <div class="relative z-10 my-12 lg:my-0 max-w-xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-semibold uppercase tracking-wider mb-5">
+          <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>
+          HMC Michilla • Portal KPI
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white mb-5">
+          Control de Activación, OTIF y Mantención Mayor en Tiempo Real.
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-8">
+          Plataforma web dedicada para <strong class="text-white">Minera HMC Michilla</strong> desarrollada por <strong class="text-white">Transportes SAE</strong>. Reemplaza el consumo dependiente de licencias Power BI Pro por un portal corporativo seguro, rápido y accesible desde cualquier navegador.
+        </p>
+
+        <!-- Highlights -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white/5 border border-white/10 rounded-xl p-4 backdrop-blur-sm">
+            <div class="text-blue-400 font-bold text-xl">5 Vistas</div>
+            <div class="text-xs text-slate-300 mt-0.5">Réplica exacta de KPIs del PBIX</div>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-xl p-4 backdrop-blur-sm">
+            <div class="text-emerald-400 font-bold text-xl">0 Licencias</div>
+            <div class="text-xs text-slate-300 mt-0.5">Sin costos Power BI por usuario</div>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-xl p-4 backdrop-blur-sm">
+            <div class="text-cyan-400 font-bold text-xl">100% Web</div>
+            <div class="text-xs text-slate-300 mt-0.5">Filtros vivos y exportación CSV</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Izquierdo -->
+      <div class="relative z-10 flex items-center justify-between text-xs text-slate-400 border-t border-white/10 pt-5">
+        <span>© 2026 Transportes SAE Ltda. • Operación HMC Michilla</span>
+        <span class="font-medium text-slate-300">Prototipo desarrollado por Zero Ping SpA</span>
+      </div>
+    </div>
+
+    <!-- Panel Derecho Formulario Login -->
+    <div class="lg:w-5/12 bg-[#F8FAFC] flex items-center justify-center p-6 sm:p-12">
+      <div class="w-full max-w-md bg-white rounded-2xl shadow-xl shadow-slate-200/70 border border-slate-200 p-8">
+        <div class="mb-7">
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-600 mb-2">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            Autenticación Corporativa
+          </div>
+          <h2 class="text-2xl font-bold text-slate-900">Iniciar Sesión</h2>
+          <p class="text-sm text-slate-500 mt-1">Seleccione un perfil de demostración o ingrese sus credenciales.</p>
+        </div>
+
+        <form id="loginForm" class="space-y-5">
+          <!-- Selector de Perfil Demo -->
+          <div>
+            <label for="profileSelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+              Perfil de Acceso (Demo)
+            </label>
+            <select id="profileSelect" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition">
+              <option value="cliente">Cliente: HMC Michilla (Vista Ejecutiva)</option>
+              <option value="admin">Admin: Transportes SAE (Gestión Completa)</option>
+            </select>
+          </div>
+
+          <!-- Correo -->
+          <div>
+            <label for="loginEmail" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+              Correo Corporativo
+            </label>
+            <div class="relative">
+              <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input
+                type="email"
+                id="loginEmail"
+                value="operaciones@hmcmichilla.cl"
+                required
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600 transition"
+              />
+            </div>
+          </div>
+
+          <!-- Contraseña -->
+          <div>
+            <label for="loginPassword" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+              Contraseña
+            </label>
+            <div class="relative">
+              <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input
+                type="password"
+                id="loginPassword"
+                value="••••••••"
+                required
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600 transition"
+              />
+            </div>
+          </div>
+
+          <!-- Botón Ingresar -->
+          <button
+            type="submit"
+            id="loginSubmitBtn"
+            class="w-full py-3 px-4 rounded-xl bg-[#003057] hover:bg-blue-700 text-white font-semibold text-sm shadow-md shadow-blue-900/15 transition-all flex items-center justify-center gap-2"
+          >
+            <span>Ingresar al Portal</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </form>
+
+        <!-- Estado de carga simulado -->
+        <div id="loginLoader" class="hidden mt-5 p-3.5 rounded-xl bg-blue-50 border border-blue-200 flex items-center gap-3 text-blue-800 text-sm font-medium">
+          <svg class="animate-spin h-4 w-4 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+          </svg>
+          <span>Autenticando sesión y cargando tableros KPI...</span>
+        </div>
+
+        <div class="mt-6 pt-5 border-t border-slate-100 text-center">
+          <p class="text-[11px] text-slate-400">
+            Prototipo interactivo • Datos basados en consolidado HMC Michilla & OTIF 2026
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. APLICACIÓN PRINCIPAL (DASHBOARD)                                   -->
+  <!-- ===================================================================== -->
+  <div id="appShell" class="hidden min-h-screen flex bg-[#F8FAFC]">
+    <!-- Overlay móvil para sidebar -->
+    <div id="sidebarOverlay" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden" onclick="toggleMobileSidebar(false)"></div>
+
+    <!-- SIDEBAR FIJA IZQUIERDA -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-64 bg-[#0F172A] text-slate-200 flex flex-col justify-between transition-transform duration-200 -translate-x-full lg:translate-x-0 flex-shrink-0">
+      <div>
+        <!-- Brand Header -->
+        <div class="px-5 py-5 border-b border-slate-800">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-[#003057] border border-blue-500/40 flex items-center justify-center">
+                <i data-lucide="layers" class="w-5 h-5 text-blue-400"></i>
+              </div>
+              <div>
+                <div class="text-sm font-extrabold text-white tracking-tight leading-none">TRANSPORTES SAE</div>
+                <div class="text-[10px] font-semibold text-blue-400 uppercase tracking-wider mt-1">HMC Michilla • Portal KPI</div>
+              </div>
+            </div>
+            <button class="lg:hidden text-slate-400 hover:text-white" onclick="toggleMobileSidebar(false)">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Menú de 5 Vistas (Réplica PBIX) -->
+        <nav class="p-3 space-y-1">
+          <div class="px-3 pt-2 pb-1 text-[10px] font-bold uppercase tracking-widest text-slate-500">
+            Reportes HMC Michilla
+          </div>
+
+          <button onclick="switchView('activacion')" id="nav-activacion" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all bg-blue-600 text-white shadow-sm">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 flex-shrink-0"></i>
+            <span class="truncate">Dashboard Activación</span>
+          </button>
+
+          <button onclick="switchView('embudo')" id="nav-embudo" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-300 hover:bg-slate-800 hover:text-white">
+            <i data-lucide="filter" class="w-4 h-4 flex-shrink-0"></i>
+            <span class="truncate">Embudo de Estados</span>
+          </button>
+
+          <button onclick="switchView('proveedor')" id="nav-proveedor" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-300 hover:bg-slate-800 hover:text-white">
+            <i data-lucide="alert-triangle" class="w-4 h-4 flex-shrink-0"></i>
+            <span class="truncate">KPI Proveedor</span>
+          </button>
+
+          <button onclick="switchView('otif')" id="nav-otif" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-300 hover:bg-slate-800 hover:text-white">
+            <i data-lucide="check-circle-2" class="w-4 h-4 flex-shrink-0"></i>
+            <span class="truncate">OTIF 2026</span>
+          </button>
+
+          <button onclick="switchView('mantencion')" id="nav-mantencion" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-300 hover:bg-slate-800 hover:text-white">
+            <i data-lucide="wrench" class="w-4 h-4 flex-shrink-0"></i>
+            <span class="truncate">Mantención Mayor 26</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Footer Sidebar + Cerrar Sesión -->
+      <div class="p-4 border-t border-slate-800 space-y-3">
+        <button onclick="logout()" class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-slate-800/80 hover:bg-rose-600/90 text-slate-200 hover:text-white text-xs font-semibold transition-all">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          <span>Cerrar Sesión</span>
+        </button>
+        <div class="text-center text-[10px] text-slate-500">
+          Prototipo desarrollado por <span class="text-slate-300 font-semibold">Zero Ping SpA</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- TOPBAR -->
+      <header class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200 px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" onclick="toggleMobileSidebar(true)">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 id="topbarTitle" class="text-lg sm:text-xl font-bold text-slate-900 truncate">Dashboard Activación</h1>
+              <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-[#003057] border border-blue-200">
+                HMC Michilla • Portal KPI
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 flex items-center gap-1.5 mt-0.5">
+              <i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400"></i>
+              Última actualización: <span class="font-medium text-slate-700">04 Dic 2026, 08:15 hrs</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 sm:gap-3 flex-shrink-0">
+          <button onclick="exportCurrentViewCSV()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition-all">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Exportar CSV</span>
+          </button>
+
+          <div class="flex items-center gap-2.5 pl-2.5 border-l border-slate-200">
+            <div class="w-8 h-8 rounded-full bg-[#003057] text-white flex items-center justify-center text-xs font-bold" id="userAvatar">
+              HM
+            </div>
+            <div class="hidden md:block leading-tight">
+              <div id="userNameBadge" class="text-xs font-bold text-slate-800">HMC Michilla</div>
+              <div id="userRoleBadge" class="text-[11px] text-slate-500">operaciones@hmcmichilla.cl</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ÁREA DE VISTAS -->
+      <main class="flex-1 p-4 sm:p-6 space-y-6 max-w-[1920px] w-full mx-auto">
+
+        <!-- ================================================================= -->
+        <!-- VISTA 1: DASHBOARD ACTIVACIÓN                                     -->
+        <!-- ================================================================= -->
+        <section id="view-activacion" class="view-section space-y-5">
+          <!-- Barra de Slicers -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Prioridad</label>
+                <select id="v1-prioridad" onchange="renderView1()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                  <option value="ALL">Todas</option>
+                  <option value="1. Alta Prioridad">1. Alta Prioridad</option>
+                  <option value="2. Mediana Prioridad">2. Mediana Prioridad</option>
+                  <option value="3. Baja Prioridad">3. Baja Prioridad</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Semana</label>
+                <select id="v1-semana" onchange="renderView1()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                  <option value="ALL">Todas</option>
+                  <option value="ACT SEM 44">ACT SEM 44</option>
+                  <option value="ACT SEM 45">ACT SEM 45</option>
+                  <option value="ACT SEM 47">ACT SEM 47</option>
+                  <option value="ACT SEM 48">ACT SEM 48</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Acción SAE</label>
+                <select id="v1-accion" onchange="renderView1()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                  <option value="ALL">Todas</option>
+                  <option value="Pendiente">Pendiente</option>
+                  <option value="Fecha Futura">Fecha Futura</option>
+                  <option value="Con Respuesta/Entregado">Con Respuesta/Entregado</option>
+                  <option value="Recibido en SAE">Recibido en SAE</option>
+                  <option value="En Gestion">En Gestion</option>
+                  <option value="Sin Respuesta">Sin Respuesta</option>
+                  <option value="Cancelar OC">Cancelar OC</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Criticidad</label>
+                <select id="v1-criticidad" onchange="renderView1()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                  <option value="ALL">Todas</option>
+                  <option value="CRÍTICO">CRÍTICO</option>
+                  <option value="NO CRÍTICO">NO CRÍTICO</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Puntaje</label>
+                <select id="v1-puntaje" onchange="renderView1()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                  <option value="ALL">Todos</option>
+                  <option value="90">90</option>
+                  <option value="80">80</option>
+                  <option value="50">50</option>
+                  <option value="20">20</option>
+                </select>
+              </div>
+              <div>
+                <button onclick="resetView1Filters()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 transition flex items-center justify-center gap-1.5">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                  Limpiar
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Tarjetas KPI -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex items-center justify-between">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Líneas Originales</p>
+                <p id="v1-kpi-lineas" class="text-3xl font-extrabold text-[#003057] mt-1">0</p>
+                <p class="text-xs text-slate-400 mt-1">Almacén Michilla</p>
+              </div>
+              <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                <i data-lucide="file-text" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex items-center justify-between">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Cantidad Original Total</p>
+                <p id="v1-kpi-orig" class="text-3xl font-extrabold text-slate-900 mt-1">0</p>
+                <p class="text-xs text-slate-400 mt-1">Unidades solicitadas</p>
+              </div>
+              <div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center">
+                <i data-lucide="package" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex items-center justify-between">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-amber-600">Cantidad Pendiente Total</p>
+                <p id="v1-kpi-pend" class="text-3xl font-extrabold text-amber-600 mt-1">0</p>
+                <p class="text-xs text-slate-400 mt-1">Unidades por recepcionar</p>
+              </div>
+              <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex items-center justify-between">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-emerald-600">% Avance / Entregado</p>
+                <p id="v1-kpi-avance" class="text-3xl font-extrabold text-emerald-600 mt-1">0%</p>
+                <p class="text-xs text-slate-400 mt-1">Cumplimiento sobre original</p>
+              </div>
+              <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                <i data-lucide="trending-up" class="w-5 h-5"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Layout 2 Columnas (65% Izquierda / 35% Derecha) -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+            <!-- Izquierda: Tabla Detalle de OC (8 cols ~ 66%) -->
+            <div class="xl:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col overflow-hidden">
+              <div class="p-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h2 class="text-sm font-bold text-slate-900">Detalle de Orden de Compra</h2>
+                  <p id="v1-table-count" class="text-xs text-slate-500">Mostrando 0 registros</p>
+                </div>
+                <div class="relative w-full sm:w-64">
+                  <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                  <input
+                    type="text"
+                    id="v1-search"
+                    oninput="renderView1()"
+                    placeholder="Buscar OC, artículo o proveedor..."
+                    class="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white"
+                  />
+                </div>
+              </div>
+              <div class="overflow-x-auto max-h-[680px]">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-slate-50 sticky top-0 z-10 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500 font-semibold">
+                    <tr>
+                      <th class="py-3 px-3.5">N° OC</th>
+                      <th class="py-3 px-3.5">Fecha Entrega</th>
+                      <th class="py-3 px-3.5">Prioridad</th>
+                      <th class="py-3 px-3.5">Descripción del Artículo</th>
+                      <th class="py-3 px-3.5">Proveedor (Nombre SN)</th>
+                      <th class="py-3 px-3.5">Nueva Fecha Forecast</th>
+                      <th class="py-3 px-3.5">Comentarios Sem. Ant.</th>
+                      <th class="py-3 px-3.5">Estado Sem. Actual</th>
+                    </tr>
+                  </thead>
+                  <tbody id="v1-table-body" class="divide-y divide-slate-100 text-xs text-slate-700"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Derecha: 3 Gráficos Apilados (4 cols ~ 34%) -->
+            <div class="xl:col-span-4 flex flex-col gap-5">
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-3">Cantidad Línea Original por Acción SAE</h3>
+                <div class="h-52 relative">
+                  <canvas id="v1-chart-accion"></canvas>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-3">Porcentaje Total Cantidad Original / Pendiente</h3>
+                <div class="h-48 relative">
+                  <canvas id="v1-chart-origpend"></canvas>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-3">Cantidad Pendiente Total por Categoría (Prioridad)</h3>
+                <div class="h-48 relative">
+                  <canvas id="v1-chart-prioridad"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 2: EMBUDO DE ESTADOS                                        -->
+        <!-- ================================================================= -->
+        <section id="view-embudo" class="view-section hidden space-y-5">
+          <!-- Slicers -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Prioridad</label>
+                <select id="v2-prioridad" onchange="renderView2()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                  <option value="ALL">Todas</option>
+                  <option value="1. Alta Prioridad">1. Alta Prioridad</option>
+                  <option value="2. Mediana Prioridad">2. Mediana Prioridad</option>
+                  <option value="3. Baja Prioridad">3. Baja Prioridad</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Semana</label>
+                <select id="v2-semana" onchange="renderView2()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                  <option value="ALL">Todas</option>
+                  <option value="ACT SEM 44">ACT SEM 44</option>
+                  <option value="ACT SEM 45">ACT SEM 45</option>
+                  <option value="ACT SEM 47">ACT SEM 47</option>
+                  <option value="ACT SEM 48">ACT SEM 48</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Criticidad</label>
+                <select id="v2-criticidad" onchange="renderView2()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                  <option value="ALL">Todas</option>
+                  <option value="CRÍTICO">CRÍTICO</option>
+                  <option value="NO CRÍTICO">NO CRÍTICO</option>
+                </select>
+              </div>
+              <div>
+                <button onclick="resetView2Filters()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 transition flex items-center justify-center gap-1.5">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                  Limpiar
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+            <!-- Izquierda: Funnel visual moderno (8 cols) -->
+            <div class="xl:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between">
+              <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-base font-bold text-slate-900">Cantidad Línea Original por Estado Línea/OC</h2>
+                  <p class="text-xs text-slate-500">Distribución jerárquica de líneas activas en almacén Michilla (Embudo de conversión)</p>
+                </div>
+                <span id="v2-total-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-[#003057] border border-blue-200">
+                  Total: 0 líneas
+                </span>
+              </div>
+
+              <!-- Contenedor Funnel -->
+              <div id="v2-funnel-container" class="space-y-3.5 my-auto py-2"></div>
+
+              <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                <span>Los porcentajes reflejan la proporción sobre el total de líneas filtradas.</span>
+                <span class="font-semibold text-[#003057]">Fuente: Activación CONSOLIDADO</span>
+              </div>
+            </div>
+
+            <!-- Derecha: 3 Gráficos resumen sincronizados (4 cols) -->
+            <div class="xl:col-span-4 flex flex-col gap-5">
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-3">Cantidad Línea Original por Acción SAE</h3>
+                <div class="h-52 relative">
+                  <canvas id="v2-chart-accion"></canvas>
+                </div>
+              </div>
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-3">Porcentaje Total Cantidad Original / Pendiente</h3>
+                <div class="h-48 relative">
+                  <canvas id="v2-chart-origpend"></canvas>
+                </div>
+              </div>
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-3">Cantidad Pendiente Total por Prioridad</h3>
+                <div class="h-48 relative">
+                  <canvas id="v2-chart-prioridad"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 3: KPI PROVEEDOR (3 SEMANAS SIN RESPUESTA)                  -->
+        <!-- ================================================================= -->
+        <section id="view-proveedor" class="view-section hidden space-y-5">
+          <!-- Slicers -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Prioridad</label>
+                <select id="v3-prioridad" onchange="renderView3()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700">
+                  <option value="ALL">Todas</option>
+                  <option value="1. Alta Prioridad">1. Alta Prioridad</option>
+                  <option value="2. Mediana Prioridad">2. Mediana Prioridad</option>
+                  <option value="3. Baja Prioridad">3. Baja Prioridad</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Puntaje</label>
+                <select id="v3-puntaje" onchange="renderView3()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700">
+                  <option value="ALL">Todos</option>
+                  <option value="90">90</option>
+                  <option value="80">80</option>
+                  <option value="50">50</option>
+                  <option value="20">20</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Semana</label>
+                <select id="v3-semana" onchange="renderView3()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700">
+                  <option value="ALL">Todas</option>
+                  <option value="ACT SEM 44">ACT SEM 44</option>
+                  <option value="ACT SEM 45">ACT SEM 45</option>
+                  <option value="ACT SEM 47">ACT SEM 47</option>
+                  <option value="ACT SEM 48">ACT SEM 48</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Acción SAE</label>
+                <select id="v3-accion" onchange="renderView3()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700">
+                  <option value="ALL">Todas</option>
+                  <option value="Sin Respuesta">Sin Respuesta</option>
+                  <option value="Pendiente">Pendiente</option>
+                  <option value="En Gestion">En Gestion</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Estado SEM ACTUAL</label>
+                <select id="v3-estado" onchange="renderView3()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700">
+                  <option value="ALL">Todos</option>
+                  <option value="3 Semanas Sin Respuesta">3 Semanas Sin Respuesta</option>
+                  <option value="Escalado Compras">Escalado Compras</option>
+                  <option value="Reiteración Enviada">Reiteración Enviada</option>
+                </select>
+              </div>
+              <div>
+                <button onclick="resetView3Filters()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 transition flex items-center justify-center gap-1.5">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                  Limpiar
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contenido 60% Gráfico / 40% Tabla -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+            <div class="xl:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h2 class="text-sm font-bold text-slate-900">Proveedores 3 Semanas Sin Respuesta</h2>
+                  <p class="text-xs text-slate-500">Recuento de gestiones de activación sin retorno del proveedor</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+                  Alerta Gestión
+                </span>
+              </div>
+              <div class="h-[460px] relative">
+                <canvas id="v3-chart-proveedores"></canvas>
+              </div>
+            </div>
+
+            <div class="xl:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col overflow-hidden">
+              <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+                <div>
+                  <h2 class="text-sm font-bold text-slate-900">Detalle Proveedores Sin Respuesta</h2>
+                  <p id="v3-table-count" class="text-xs text-slate-500">0 registros</p>
+                </div>
+              </div>
+              <div class="overflow-x-auto max-h-[500px]">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-slate-50 sticky top-0 z-10 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500 font-semibold">
+                    <tr>
+                      <th class="py-3 px-3.5">Semana</th>
+                      <th class="py-3 px-3.5">Proveedor (Nombre SN)</th>
+                      <th class="py-3 px-3.5 text-center">Recuento Acción SAE</th>
+                      <th class="py-3 px-3.5 text-center">Criticidad</th>
+                    </tr>
+                  </thead>
+                  <tbody id="v3-table-body" class="divide-y divide-slate-100 text-xs text-slate-700"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 4: OTIF 2026                                                -->
+        <!-- ================================================================= -->
+        <section id="view-otif" class="view-section hidden space-y-5">
+          <!-- Slicers -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Estado Entrega</label>
+                <select id="v4-entrega" onchange="renderView4()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700">
+                  <option value="ALL">Todos</option>
+                  <option value="A Tiempo">A Tiempo</option>
+                  <option value="Atrasada">Atrasada</option>
+                  <option value="Pendiente">Pendiente</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Estado Productos</label>
+                <select id="v4-productos" onchange="renderView4()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700">
+                  <option value="ALL">Todos</option>
+                  <option value="In Full">In Full</option>
+                  <option value="Parcial">Parcial</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Semana</label>
+                <select id="v4-semana" onchange="renderView4()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700">
+                  <option value="ALL">Todas</option>
+                  <option value="ACT SEM 44">ACT SEM 44</option>
+                  <option value="ACT SEM 45">ACT SEM 45</option>
+                  <option value="ACT SEM 47">ACT SEM 47</option>
+                  <option value="ACT SEM 48">ACT SEM 48</option>
+                </select>
+              </div>
+              <div>
+                <button onclick="resetView4Filters()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 transition flex items-center justify-center gap-1.5">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                  Limpiar
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fila Superior: 3 Donas KPI (Izq) + Barras Top Proveedores (Der) -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+            <!-- 3 Donas OTIF / On Time / In Full -->
+            <div class="xl:col-span-5 grid grid-cols-1 sm:grid-cols-3 xl:grid-cols-1 gap-4">
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex items-center justify-between gap-4">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500">OTIF %</span>
+                  <div id="v4-val-otif" class="text-3xl font-extrabold text-[#003057] mt-1">74.2%</div>
+                  <p class="text-[11px] text-slate-400 mt-0.5">On Time & In Full combinado</p>
+                </div>
+                <div class="w-24 h-24 relative flex-shrink-0">
+                  <canvas id="v4-donut-otif"></canvas>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex items-center justify-between gap-4">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500">% On Time</span>
+                  <div id="v4-val-ot" class="text-3xl font-extrabold text-blue-600 mt-1">81.5%</div>
+                  <p class="text-[11px] text-slate-400 mt-0.5">Entregas dentro de plazo</p>
+                </div>
+                <div class="w-24 h-24 relative flex-shrink-0">
+                  <canvas id="v4-donut-ot"></canvas>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex items-center justify-between gap-4">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500">In Full %</span>
+                  <div id="v4-val-if" class="text-3xl font-extrabold text-emerald-600 mt-1">84.6%</div>
+                  <p class="text-[11px] text-slate-400 mt-0.5">Entregas completas sin quiebre</p>
+                </div>
+                <div class="w-24 h-24 relative flex-shrink-0">
+                  <canvas id="v4-donut-if"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Barras Horizontales Agrupadas: Top 10 Proveedores -->
+            <div class="xl:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h2 class="text-sm font-bold text-slate-900">Recuento Total por Proveedores</h2>
+                  <p class="text-xs text-slate-500">Top 10 proveedores OC 2026 OTIF (A Tiempo / Pendiente / Atrasada)</p>
+                </div>
+              </div>
+              <div class="h-[340px] relative">
+                <canvas id="v4-chart-proveedores"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fila Inferior: Área Apilada Histórico 2026 -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-2">
+              <div>
+                <h2 class="text-sm font-bold text-slate-900">Recuento Histórico 2026</h2>
+                <p class="text-xs text-slate-500">Evolución mensual de órdenes de compra (Feb 2026 — Nov 2026)</p>
+              </div>
+              <span class="text-xs font-semibold text-slate-500">Fuente: OC 2026 OTIF.xlsx</span>
+            </div>
+            <div class="h-72 relative">
+              <canvas id="v4-chart-historico"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 5: MANTENCIÓN MAYOR 26 (OC MMLP26)                          -->
+        <!-- ================================================================= -->
+        <section id="view-mantencion" class="view-section hidden space-y-5">
+          <!-- Slicers -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Prioridad Mtto</label>
+                <select id="v5-prioridad" onchange="renderView5()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700">
+                  <option value="ALL">Todas</option>
+                  <option value="1. Alta Prioridad Mtto Mayor">1. Alta Prioridad Mtto Mayor</option>
+                  <option value="1.2 Alta Prioridad Mtto Mayor">1.2 Alta Prioridad Mtto Mayor</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Estado Recepción (GoTruck)</label>
+                <select id="v5-gotruck" onchange="renderView5()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700">
+                  <option value="ALL">Todos</option>
+                  <option value="Recepcionado en Faena">Recepcionado en Faena</option>
+                  <option value="En Tránsito SAE">En Tránsito SAE</option>
+                  <option value="Pendiente Proveedor">Pendiente Proveedor</option>
+                  <option value="Entrega Parcial">Entrega Parcial</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Semana</label>
+                <select id="v5-semana" onchange="renderView5()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700">
+                  <option value="ALL">Todas</option>
+                  <option value="ACT SEM 44">ACT SEM 44</option>
+                  <option value="ACT SEM 45">ACT SEM 45</option>
+                  <option value="ACT SEM 47">ACT SEM 47</option>
+                  <option value="ACT SEM 48">ACT SEM 48</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Acción SAE</label>
+                <select id="v5-accion" onchange="renderView5()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700">
+                  <option value="ALL">Todas</option>
+                  <option value="Recibido en SAE">Recibido en SAE</option>
+                  <option value="En Gestion">En Gestion</option>
+                  <option value="Pendiente">Pendiente</option>
+                  <option value="Sin Respuesta">Sin Respuesta</option>
+                  <option value="Con Respuesta/Entregado">Con Respuesta/Entregado</option>
+                </select>
+              </div>
+              <div>
+                <button onclick="resetView5Filters()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 transition flex items-center justify-center gap-1.5">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                  Limpiar
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fila Superior: 3 KPIs + Dona Acción SAE -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+            <div class="xl:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-amber-600">Total Pendientes SAE</span>
+                  <i data-lucide="alert-circle" class="w-5 h-5 text-amber-500"></i>
+                </div>
+                <div id="v5-kpi-pend" class="text-3xl font-extrabold text-amber-600 my-2">0</div>
+                <span class="text-xs text-slate-400">Líneas críticas en gestión</span>
+              </div>
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-[#003057]">Líneas Almacén Michilla</span>
+                  <i data-lucide="warehouse" class="w-5 h-5 text-[#003057]"></i>
+                </div>
+                <div id="v5-kpi-total" class="text-3xl font-extrabold text-[#003057] my-2">0</div>
+                <span class="text-xs text-slate-400">Total OC MMLP26</span>
+              </div>
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600">Líneas Activadas</span>
+                  <i data-lucide="check-check" class="w-5 h-5 text-emerald-600"></i>
+                </div>
+                <div id="v5-kpi-act" class="text-3xl font-extrabold text-emerald-600 my-2">0</div>
+                <span class="text-xs text-slate-400">Con seguimiento GoTruck</span>
+              </div>
+            </div>
+
+            <div class="xl:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Cantidad Línea Original por Acción SAE</h3>
+              <div class="h-36 relative">
+                <canvas id="v5-chart-accion"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fila Central: Tabla Mtto Mayor 26 (65%) + Proveedores Sin Respuesta (35%) -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+            <div class="xl:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col overflow-hidden">
+              <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+                <div>
+                  <h2 class="text-sm font-bold text-slate-900">Detalle de Orden de Compra — Mtto Mayor 26 (OC MMLP26)</h2>
+                  <p id="v5-table-count" class="text-xs text-slate-500">0 líneas</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                  Integración GoTruck
+                </span>
+              </div>
+              <div class="overflow-x-auto max-h-[380px]">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-slate-50 sticky top-0 z-10 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500 font-semibold">
+                    <tr>
+                      <th class="py-3 px-3">N° OC</th>
+                      <th class="py-3 px-3">Fecha Envío OC</th>
+                      <th class="py-3 px-3">Proveedor Adj.</th>
+                      <th class="py-3 px-3">Artículo</th>
+                      <th class="py-3 px-3">Descripción</th>
+                      <th class="py-3 px-3 text-center">Cant. Sol.</th>
+                      <th class="py-3 px-3">Fecha Entrega</th>
+                      <th class="py-3 px-3">Validación Fecha SAE</th>
+                      <th class="py-3 px-3">Últ. Recepción Mtto</th>
+                    </tr>
+                  </thead>
+                  <tbody id="v5-table-body" class="divide-y divide-slate-100 text-xs text-slate-700"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="xl:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-3">Proveedores Sin Respuesta (Mtto Mayor)</h3>
+              <div class="h-[340px] relative">
+                <canvas id="v5-chart-sinresp"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fila Inferior: 3 Gauges (180°) + Unidad de Análisis + Estado Líneas GoTruck -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+            <!-- 3 Gauges Semicirculares -->
+            <div class="xl:col-span-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col items-center">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">OTIF % Mtto</span>
+                <div id="v5-val-otif" class="text-2xl font-extrabold text-[#003057] mt-1">0%</div>
+                <div class="w-full h-24 relative mt-1">
+                  <canvas id="v5-gauge-otif"></canvas>
+                </div>
+              </div>
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col items-center">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">OT % Mtto</span>
+                <div id="v5-val-ot" class="text-2xl font-extrabold text-blue-600 mt-1">0%</div>
+                <div class="w-full h-24 relative mt-1">
+                  <canvas id="v5-gauge-ot"></canvas>
+                </div>
+              </div>
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col items-center">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">IF % Mtto</span>
+                <div id="v5-val-if" class="text-2xl font-extrabold text-emerald-600 mt-1">0%</div>
+                <div class="w-full h-24 relative mt-1">
+                  <canvas id="v5-gauge-if"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Centro: Unidad de Análisis -->
+            <div class="xl:col-span-3 bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-3">Unidad de Análisis</h3>
+              <div class="h-44 relative">
+                <canvas id="v5-chart-analisis"></canvas>
+              </div>
+            </div>
+
+            <!-- Derecha: Estado Líneas GoTruck -->
+            <div class="xl:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-3">Estado Líneas (Recepción GoTruck)</h3>
+              <div class="h-44 relative">
+                <canvas id="v5-chart-gotruck"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA JAVASCRIPT, DATASETS REALES Y GRÁFICOS CHART.JS                -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. DATASETS EMBEBIDOS (BASADOS EN ACTIVACION CONSOLIDADO & OC 2026 OTIF)
+    // =========================================================================
+    const ACTIVACION_DATA = [
+      { oc: '13291', fechaEntrega: '2026-11-05', prioridad: '1. Alta Prioridad', descripcion: 'VISOR DE NIVEL VISUAL DIESSE 3/4" NPT', proveedor: 'ABASTECEDORES DE MATERIALES TERMICOS S A', forecast: '2026-12-08', comentarioAnt: 'En importación Italia, aduana SCL', estadoSem: 'En Tránsito', semana: 'ACT SEM 48', accion: 'En Gestion', criticidad: 'CRÍTICO', puntaje: 90, orig: 12, pend: 12, estadoLinea: 'C1. Sin entrega/Fecha Pasada Activado' },
+      { oc: '13368', fechaEntrega: '2026-11-10', prioridad: '2. Mediana Prioridad', descripcion: 'ESPARRAGO G°5 7/8" X 4.1/2" C/TUERCA', proveedor: 'RELIPER S.A.', forecast: '2026-12-05', comentarioAnt: 'Stock parcial en Antofagasta', estadoSem: 'Despacho Parcial', semana: 'ACT SEM 48', accion: 'Pendiente', criticidad: 'NO CRÍTICO', puntaje: 50, orig: 100, pend: 40, estadoLinea: 'A2. Entrega Parcial/Fecha futura' },
+      { oc: '13477', fechaEntrega: '2026-11-12', prioridad: '1. Alta Prioridad', descripcion: 'COMPRESOR NP 426-07-31111 / WA600', proveedor: 'LINKES CHILE S.A', forecast: '2026-12-10', comentarioAnt: 'Confirmado embarque aéreo Miami', estadoSem: 'Activado', semana: 'ACT SEM 48', accion: 'En Gestion', criticidad: 'CRÍTICO', puntaje: 90, orig: 2, pend: 2, estadoLinea: 'C1. Sin entrega/Fecha Pasada Activado' },
+      { oc: '13500', fechaEntrega: '2026-11-14', prioridad: '2. Mediana Prioridad', descripcion: 'FLEXIBLE PARKER 1/2" 4000 PSI X 1.8M', proveedor: 'KUPFER HERMANOS S.A.', forecast: '2026-11-28', comentarioAnt: 'Sin respuesta a 3er correo', estadoSem: '3 Semanas Sin Respuesta', semana: 'ACT SEM 47', accion: 'Sin Respuesta', criticidad: 'CRÍTICO', puntaje: 80, orig: 24, pend: 24, estadoLinea: 'C2. Sin entrega/Fecha Pasada No Activado' },
+      { oc: '13563', fechaEntrega: '2026-11-18', prioridad: '1. Alta Prioridad', descripcion: 'TURBO CHARGER ERI CAT 777F', proveedor: 'VANTECH CHILE SPA', forecast: '2026-12-06', comentarioAnt: 'Listo para retiro en bodega Stgo', estadoSem: 'Recibido en SAE', semana: 'ACT SEM 48', accion: 'Recibido en SAE', criticidad: 'CRÍTICO', puntaje: 90, orig: 1, pend: 0, estadoLinea: 'A1. Linea Entrega Total s/ingreso SAP' },
+      { oc: '13715', fechaEntrega: '2026-12-15', prioridad: '1. Alta Prioridad', descripcion: 'LLANTA 750/75 R35 OTR MINERIA', proveedor: 'TECNOLOGIAS COBRA', forecast: '2026-12-15', comentarioAnt: 'Fecha comprometida dentro de plazo', estadoSem: 'En Plazo', semana: 'ACT SEM 48', accion: 'Fecha Futura', criticidad: 'CRÍTICO', puntaje: 90, orig: 6, pend: 6, estadoLinea: 'B. Sin Entrega/Fecha Futura' },
+      { oc: '13717', fechaEntrega: '2026-12-18', prioridad: '1. Alta Prioridad', descripcion: 'SELLO ARAÑA CHANCADOR PRIMARIO', proveedor: 'METSO OUTOTEC', forecast: '2026-12-18', comentarioAnt: 'En fabricación planta Brasil', estadoSem: 'En Plazo', semana: 'ACT SEM 48', accion: 'Fecha Futura', criticidad: 'CRÍTICO', puntaje: 90, orig: 4, pend: 4, estadoLinea: 'B. Sin Entrega/Fecha Futura' },
+      { oc: '13724', fechaEntrega: '2026-11-02', prioridad: '1. Alta Prioridad', descripcion: 'BOMBA HIDRAULICA PRINCIPAL 330D', proveedor: 'FINNING CHILE S.A.', forecast: '2026-12-04', comentarioAnt: 'Entregado en bodega SAE La Negra', estadoSem: 'Recibido en SAE', semana: 'ACT SEM 47', accion: 'Recibido en SAE', criticidad: 'CRÍTICO', puntaje: 90, orig: 1, pend: 0, estadoLinea: 'A1. Linea Entrega Total s/ingreso SAP' },
+      { oc: '13731', fechaEntrega: '2026-11-08', prioridad: '2. Mediana Prioridad', descripcion: 'KIT SELLOS CILINDRO LEVANTE', proveedor: 'PROESTAKIS INTERNATIONAL', forecast: '2026-11-29', comentarioAnt: 'Pendiente confirmación guía', estadoSem: '3 Semanas Sin Respuesta', semana: 'ACT SEM 47', accion: 'Sin Respuesta', criticidad: 'NO CRÍTICO', puntaje: 50, orig: 10, pend: 10, estadoLinea: 'C2. Sin entrega/Fecha Pasada No Activado' },
+      { oc: '13740', fechaEntrega: '2026-11-04', prioridad: '1. Alta Prioridad', descripcion: 'VALVULA DE ALIVIO PRESION 350 BAR', proveedor: 'COMERCIAL EASY IMPORT SPA', forecast: '2026-12-02', comentarioAnt: 'Sin respuesta desde Sem 44', estadoSem: '3 Semanas Sin Respuesta', semana: 'ACT SEM 47', accion: 'Sin Respuesta', criticidad: 'CRÍTICO', puntaje: 90, orig: 8, pend: 8, estadoLinea: 'C2. Sin entrega/Fecha Pasada No Activado' },
+      { oc: '13748', fechaEntrega: '2026-12-12', prioridad: '2. Mediana Prioridad', descripcion: 'FILTRO AIRE PRIMARIO DONALDSON', proveedor: 'AMERICAN PARTS SPA', forecast: '2026-12-12', comentarioAnt: 'Stock asegurado bodega Antof.', estadoSem: 'En Plazo', semana: 'ACT SEM 48', accion: 'Fecha Futura', criticidad: 'NO CRÍTICO', puntaje: 50, orig: 40, pend: 40, estadoLinea: 'B. Sin Entrega/Fecha Futura' },
+      { oc: '13755', fechaEntrega: '2026-10-28', prioridad: '3. Baja Prioridad', descripcion: 'ELECTRODO 7018 1/8" CAJA 20KG', proveedor: 'INDURA S.A.', forecast: '2026-11-20', comentarioAnt: 'Entregado total faena Michilla', estadoSem: 'Entregado', semana: 'ACT SEM 44', accion: 'Con Respuesta/Entregado', criticidad: 'NO CRÍTICO', puntaje: 20, orig: 50, pend: 0, estadoLinea: 'A1. Linea Entrega Total s/ingreso SAP' },
+      { oc: '13762', fechaEntrega: '2026-11-06', prioridad: '1. Alta Prioridad', descripcion: 'IMPULSOR BOMBA PULPA 8X6 WARMAN', proveedor: 'KSB CHILE S.A.', forecast: '2026-12-09', comentarioAnt: 'Retraso fundición, sin fecha exacta', estadoSem: '3 Semanas Sin Respuesta', semana: 'ACT SEM 45', accion: 'Sin Respuesta', criticidad: 'CRÍTICO', puntaje: 90, orig: 3, pend: 3, estadoLinea: 'C2. Sin entrega/Fecha Pasada No Activado' },
+      { oc: '13770', fechaEntrega: '2026-12-20', prioridad: '2. Mediana Prioridad', descripcion: 'RODAMIENTO ESFERICO 22224 SKF', proveedor: 'TEC S.A.', forecast: '2026-12-20', comentarioAnt: 'Despacho programado Sem 50', estadoSem: 'En Plazo', semana: 'ACT SEM 48', accion: 'Fecha Futura', criticidad: 'NO CRÍTICO', puntaje: 50, orig: 16, pend: 16, estadoLinea: 'B. Sin Entrega/Fecha Futura' },
+      { oc: '13779', fechaEntrega: '2026-11-01', prioridad: '3. Baja Prioridad', descripcion: 'GUANTE CABRITILLA REFORZADO T-L', proveedor: 'WILUG LTDA', forecast: '2026-11-15', comentarioAnt: 'Entregado 100% en almacén', estadoSem: 'Entregado', semana: 'ACT SEM 44', accion: 'Con Respuesta/Entregado', criticidad: 'NO CRÍTICO', puntaje: 20, orig: 200, pend: 0, estadoLinea: 'A1. Linea Entrega Total s/ingreso SAP' },
+      { oc: '13785', fechaEntrega: '2026-10-30', prioridad: '2. Mediana Prioridad', descripcion: 'MANOMETRO GLICERINA 0-300 PSI', proveedor: 'H-E PARTS INTERNATIONAL CHILE SPA', forecast: '2026-11-25', comentarioAnt: 'Reiteración sin respuesta', estadoSem: '3 Semanas Sin Respuesta', semana: 'ACT SEM 45', accion: 'Sin Respuesta', criticidad: 'CRÍTICO', puntaje: 80, orig: 15, pend: 15, estadoLinea: 'C2. Sin entrega/Fecha Pasada No Activado' },
+      { oc: '13792', fechaEntrega: '2026-11-19', prioridad: '1. Alta Prioridad', descripcion: 'SENSOR TEMPERATURA ESCAPE MOTOR', proveedor: 'FINNING CHILE S.A.', forecast: '2026-12-07', comentarioAnt: 'En tránsito desde Santiago', estadoSem: 'Activado', semana: 'ACT SEM 48', accion: 'En Gestion', criticidad: 'CRÍTICO', puntaje: 90, orig: 6, pend: 6, estadoLinea: 'C1. Sin entrega/Fecha Pasada Activado' },
+      { oc: '13801', fechaEntrega: '2026-11-03', prioridad: '3. Baja Prioridad', descripcion: 'ABRAZADERA INOX 4" TIPO T-BOLT', proveedor: 'COMERCIAL CHANCO LIMITADA', forecast: '2026-11-22', comentarioAnt: 'Proveedor no contesta llamados', estadoSem: '3 Semanas Sin Respuesta', semana: 'ACT SEM 45', accion: 'Sin Respuesta', criticidad: 'NO CRÍTICO', puntaje: 20, orig: 60, pend: 60, estadoLinea: 'C2. Sin entrega/Fecha Pasada No Activado' },
+      { oc: '13810', fechaEntrega: '2026-12-22', prioridad: '2. Mediana Prioridad', descripcion: 'CORREA EN V 5V-1400 GATES', proveedor: 'REYSAN S.A.', forecast: '2026-12-22', comentarioAnt: 'Confirmada disponibilidad', estadoSem: 'En Plazo', semana: 'ACT SEM 48', accion: 'Fecha Futura', criticidad: 'NO CRÍTICO', puntaje: 50, orig: 30, pend: 30, estadoLinea: 'B. Sin Entrega/Fecha Futura' },
+      { oc: '13818', fechaEntrega: '2026-10-25', prioridad: '3. Baja Prioridad', descripcion: 'PINTURA EPOXICA GRIS GALON', proveedor: 'PRISA S.A.', forecast: '2026-10-25', comentarioAnt: 'Solicitada anulación por duplicidad', estadoSem: 'Cancelar OC', semana: 'ACT SEM 44', accion: 'Cancelar OC', criticidad: 'NO CRÍTICO', puntaje: 20, orig: 10, pend: 10, estadoLinea: 'D2. Cancelar OC' },
+      { oc: '13825', fechaEntrega: '2026-11-11', prioridad: '1. Alta Prioridad', descripcion: 'PASTILLA FRENO DELANTERO CAMION', proveedor: 'PROESTAKIS INTERNATIONAL', forecast: '2026-12-03', comentarioAnt: 'Recepcionado en SAE Calama', estadoSem: 'Recibido en SAE', semana: 'ACT SEM 47', accion: 'Recibido en SAE', criticidad: 'CRÍTICO', puntaje: 90, orig: 8, pend: 0, estadoLinea: 'A1. Linea Entrega Total s/ingreso SAP' },
+      { oc: '13834', fechaEntrega: '2026-12-10', prioridad: '2. Mediana Prioridad', descripcion: 'MANGUERA SUCCION 6" REFORZADA', proveedor: 'GUSTAVO ROJAS ARAYA', forecast: '2026-12-10', comentarioAnt: 'En preparación despacho', estadoSem: 'En Plazo', semana: 'ACT SEM 47', accion: 'Fecha Futura', criticidad: 'NO CRÍTICO', puntaje: 50, orig: 5, pend: 5, estadoLinea: 'B. Sin Entrega/Fecha Futura' },
+      { oc: '13840', fechaEntrega: '2026-11-07', prioridad: '1. Alta Prioridad', descripcion: 'ALTERNADOR 24V 100A DELCO REMY', proveedor: 'JANSSEN S.A.', forecast: '2026-12-09', comentarioAnt: 'Sin respuesta hace 3 semanas', estadoSem: '3 Semanas Sin Respuesta', semana: 'ACT SEM 47', accion: 'Sin Respuesta', criticidad: 'CRÍTICO', puntaje: 80, orig: 4, pend: 4, estadoLinea: 'C2. Sin entrega/Fecha Pasada No Activado' },
+      { oc: '13849', fechaEntrega: '2026-11-15', prioridad: '2. Mediana Prioridad', descripcion: 'PERNO HEXAGONAL M16 X 80 G8.8', proveedor: 'RELIPER S.A.', forecast: '2026-12-06', comentarioAnt: 'Entrega parcial 50% en faena', estadoSem: 'Despacho Parcial', semana: 'ACT SEM 48', accion: 'Pendiente', criticidad: 'NO CRÍTICO', puntaje: 50, orig: 120, pend: 60, estadoLinea: 'A2. Entrega Parcial/Fecha futura' },
+      { oc: '13855', fechaEntrega: '2026-12-19', prioridad: '1. Alta Prioridad', descripcion: 'PLACA DESGASTE HARNERO VIBRATORIO', proveedor: 'METSO OUTOTEC', forecast: '2026-12-19', comentarioAnt: 'Confirmado arribo puerto Angamos', estadoSem: 'En Plazo', semana: 'ACT SEM 48', accion: 'Fecha Futura', criticidad: 'CRÍTICO', puntaje: 90, orig: 18, pend: 18, estadoLinea: 'B. Sin Entrega/Fecha Futura' },
+      { oc: '13863', fechaEntrega: '2026-10-29', prioridad: '3. Baja Prioridad', descripcion: 'CINTA AISLANTE 3M SUPER 33+', proveedor: 'COMERCIAL ALEGUI SPA', forecast: '2026-11-05', comentarioAnt: 'Entregado completo', estadoSem: 'Entregado', semana: 'ACT SEM 44', accion: 'Con Respuesta/Entregado', criticidad: 'NO CRÍTICO', puntaje: 20, orig: 80, pend: 0, estadoLinea: 'A1. Linea Entrega Total s/ingreso SAP' },
+      { oc: '13870', fechaEntrega: '2026-11-13', prioridad: '1. Alta Prioridad', descripcion: 'CONECTOR RAPIDO HIDRAULICO 1"', proveedor: 'KUPFER HERMANOS S.A.', forecast: '2026-12-08', comentarioAnt: 'En gestión con ejecutivo cuenta', estadoSem: 'Activado', semana: 'ACT SEM 47', accion: 'En Gestion', criticidad: 'CRÍTICO', puntaje: 80, orig: 20, pend: 20, estadoLinea: 'C1. Sin entrega/Fecha Pasada Activado' },
+      { oc: '13878', fechaEntrega: '2026-11-09', prioridad: '2. Mediana Prioridad', descripcion: 'ACEITE HIDRAULICO ISO 68 TAMBOR', proveedor: 'FERNANDEZ Y TEJADA SPA', forecast: '2026-11-28', comentarioAnt: 'Entregado en SAE Antofagasta', estadoSem: 'Recibido en SAE', semana: 'ACT SEM 45', accion: 'Recibido en SAE', criticidad: 'NO CRÍTICO', puntaje: 50, orig: 8, pend: 0, estadoLinea: 'A1. Linea Entrega Total s/ingreso SAP' },
+      { oc: '13884', fechaEntrega: '2026-11-02', prioridad: '2. Mediana Prioridad', descripcion: 'VALVULA BOLA 2" ACERO INOX 316', proveedor: 'COMERCIAL EASY IMPORT SPA', forecast: '2026-11-20', comentarioAnt: 'Línea descontinuada por fabricante', estadoSem: 'Cancelar Línea', semana: 'ACT SEM 44', accion: 'Cancelar OC', criticidad: 'NO CRÍTICO', puntaje: 50, orig: 6, pend: 6, estadoLinea: 'D1. Cancelar Línea' },
+      { oc: '13891', fechaEntrega: '2026-12-14', prioridad: '1. Alta Prioridad', descripcion: 'KIT MANTENCION 2000 HRS CARGADOR', proveedor: 'FINNING CHILE S.A.', forecast: '2026-12-14', comentarioAnt: 'Reserva confirmada en CD Stgo', estadoSem: 'En Plazo', semana: 'ACT SEM 48', accion: 'Fecha Futura', criticidad: 'CRÍTICO', puntaje: 90, orig: 4, pend: 4, estadoLinea: 'B. Sin Entrega/Fecha Futura' },
+      { oc: '13899', fechaEntrega: '2026-11-16', prioridad: '2. Mediana Prioridad', descripcion: 'FOCO FAENERO LED 24V 48W IP68', proveedor: 'AMERICAN PARTS SPA', forecast: '2026-12-05', comentarioAnt: 'Retiro coordinado con SAE', estadoSem: 'Pendiente', semana: 'ACT SEM 47', accion: 'Pendiente', criticidad: 'NO CRÍTICO', puntaje: 50, orig: 25, pend: 15, estadoLinea: 'A2. Entrega Parcial/Fecha futura' },
+      { oc: '13905', fechaEntrega: '2026-11-05', prioridad: '1. Alta Prioridad', descripcion: 'RETEN CIGUEÑAL TRASERO CUMMINS', proveedor: 'H-E PARTS INTERNATIONAL CHILE SPA', forecast: '2026-12-07', comentarioAnt: 'Sin respuesta a reiteración', estadoSem: '3 Semanas Sin Respuesta', semana: 'ACT SEM 45', accion: 'Sin Respuesta', criticidad: 'CRÍTICO', puntaje: 90, orig: 6, pend: 6, estadoLinea: 'C2. Sin entrega/Fecha Pasada No Activado' },
+      { oc: '13912', fechaEntrega: '2026-12-21', prioridad: '3. Baja Prioridad', descripcion: 'DISCO CORTE METAL 7" X 1/8"', proveedor: 'INDURA S.A.', forecast: '2026-12-21', comentarioAnt: 'Despacho normal Sem 50', estadoSem: 'En Plazo', semana: 'ACT SEM 48', accion: 'Fecha Futura', criticidad: 'NO CRÍTICO', puntaje: 20, orig: 150, pend: 150, estadoLinea: 'B. Sin Entrega/Fecha Futura' },
+      { oc: '13920', fechaEntrega: '2026-11-17', prioridad: '1. Alta Prioridad', descripcion: 'BOMBA AGUA MOTOR KOMATSU SAA6D', proveedor: 'REPUESTOS PARA LA MINERIA PARTS', forecast: '2026-12-04', comentarioAnt: 'Recibido conforme en SAE', estadoSem: 'Recibido en SAE', semana: 'ACT SEM 48', accion: 'Recibido en SAE', criticidad: 'CRÍTICO', puntaje: 90, orig: 2, pend: 0, estadoLinea: 'A1. Linea Entrega Total s/ingreso SAP' },
+      { oc: '13928', fechaEntrega: '2026-11-11', prioridad: '2. Mediana Prioridad', descripcion: 'SELLO MECANICO 2.1/2" VITON', proveedor: 'KSB CHILE S.A.', forecast: '2026-12-09', comentarioAnt: 'En revisión técnica proveedor', estadoSem: 'Activado', semana: 'ACT SEM 47', accion: 'En Gestion', criticidad: 'CRÍTICO', puntaje: 80, orig: 5, pend: 5, estadoLinea: 'C1. Sin entrega/Fecha Pasada Activado' },
+      { oc: '13935', fechaEntrega: '2026-10-27', prioridad: '3. Baja Prioridad', descripcion: 'CASCO SEGURIDAD BLANCO MSA', proveedor: 'WILUG LTDA', forecast: '2026-11-02', comentarioAnt: 'Entregado total', estadoSem: 'Entregado', semana: 'ACT SEM 44', accion: 'Con Respuesta/Entregado', criticidad: 'NO CRÍTICO', puntaje: 20, orig: 40, pend: 0, estadoLinea: 'A1. Linea Entrega Total s/ingreso SAP' }
+    ];
+
+    // Dataset Vista 3: Proveedores 3 Semanas Sin Respuesta
+    const KPI_PROVEEDOR_DATA = [
+      { semana: 'ACT SEM 48', proveedor: 'COMERCIAL EASY IMPORT SPA', recuento: 14, criticidad: 'CRÍTICO', prioridad: '1. Alta Prioridad', puntaje: 90, accion: 'Sin Respuesta', estado: '3 Semanas Sin Respuesta' },
+      { semana: 'ACT SEM 48', proveedor: 'H-E PARTS INTERNATIONAL CHILE SPA', recuento: 11, criticidad: 'CRÍTICO', prioridad: '1. Alta Prioridad', puntaje: 90, accion: 'Sin Respuesta', estado: '3 Semanas Sin Respuesta' },
+      { semana: 'ACT SEM 47', proveedor: 'COMERCIAL CHANCO LIMITADA', recuento: 9, criticidad: 'NO CRÍTICO', prioridad: '3. Baja Prioridad', puntaje: 20, accion: 'Sin Respuesta', estado: '3 Semanas Sin Respuesta' },
+      { semana: 'ACT SEM 47', proveedor: 'REYSAN S.A.', recuento: 8, criticidad: 'NO CRÍTICO', prioridad: '2. Mediana Prioridad', puntaje: 50, accion: 'Sin Respuesta', estado: 'Reiteración Enviada' },
+      { semana: 'ACT SEM 48', proveedor: 'ABASTECEDORES DE MATERIALES TERMICOS S A', recuento: 7, criticidad: 'CRÍTICO', prioridad: '1. Alta Prioridad', puntaje: 90, accion: 'En Gestion', estado: 'Escalado Compras' },
+      { semana: 'ACT SEM 47', proveedor: 'KUPFER HERMANOS S.A.', recuento: 6, criticidad: 'CRÍTICO', prioridad: '2. Mediana Prioridad', puntaje: 80, accion: 'Sin Respuesta', estado: '3 Semanas Sin Respuesta' },
+      { semana: 'ACT SEM 45', proveedor: 'GUSTAVO ROJAS ARAYA', recuento: 5, criticidad: 'NO CRÍTICO', prioridad: '2. Mediana Prioridad', puntaje: 50, accion: 'Pendiente', estado: 'Reiteración Enviada' },
+      { semana: 'ACT SEM 45', proveedor: 'PROESTAKIS INTERNATIONAL', recuento: 5, criticidad: 'NO CRÍTICO', prioridad: '2. Mediana Prioridad', puntaje: 50, accion: 'Sin Respuesta', estado: '3 Semanas Sin Respuesta' },
+      { semana: 'ACT SEM 44', proveedor: 'JANSSEN S.A.', recuento: 4, criticidad: 'CRÍTICO', prioridad: '1. Alta Prioridad', puntaje: 80, accion: 'Sin Respuesta', estado: 'Escalado Compras' },
+      { semana: 'ACT SEM 44', proveedor: 'KSB CHILE S.A.', recuento: 3, criticidad: 'CRÍTICO', prioridad: '1. Alta Prioridad', puntaje: 90, accion: 'Sin Respuesta', estado: '3 Semanas Sin Respuesta' }
+    ];
+
+    // Dataset Vista 4: OTIF 2026 (OC 2026 OTIF.xlsx)
+    const OTIF_PROVEEDORES_DATA = [
+      { proveedor: 'PROESTAKIS INTERNATIONAL PARTS', semana: 'ACT SEM 48', aTiempo: 42, pendiente: 6, atrasada: 8, inFull: 48, parcial: 8 },
+      { proveedor: 'COMERCIAL EASY IMPORT SPA', semana: 'ACT SEM 48', aTiempo: 35, pendiente: 9, atrasada: 11, inFull: 44, parcial: 11 },
+      { proveedor: 'AMERICAN PARTS SPA', semana: 'ACT SEM 47', aTiempo: 38, pendiente: 4, atrasada: 5, inFull: 42, parcial: 5 },
+      { proveedor: 'REPUESTOS PARA LA MINERIA PARTS', semana: 'ACT SEM 47', aTiempo: 31, pendiente: 5, atrasada: 7, inFull: 36, parcial: 7 },
+      { proveedor: 'FERNANDEZ Y TEJADA SPA', semana: 'ACT SEM 48', aTiempo: 29, pendiente: 3, atrasada: 4, inFull: 32, parcial: 4 },
+      { proveedor: 'COMERCIAL ALEGUI SPA', semana: 'ACT SEM 45', aTiempo: 26, pendiente: 5, atrasada: 6, inFull: 31, parcial: 6 },
+      { proveedor: 'TEC S.A.', semana: 'ACT SEM 45', aTiempo: 24, pendiente: 2, atrasada: 4, inFull: 26, parcial: 4 },
+      { proveedor: 'PRISA S.A.', semana: 'ACT SEM 44', aTiempo: 22, pendiente: 3, atrasada: 2, inFull: 24, parcial: 3 },
+      { proveedor: 'WILUG LTDA', semana: 'ACT SEM 44', aTiempo: 21, pendiente: 2, atrasada: 3, inFull: 23, parcial: 3 },
+      { proveedor: 'KUPFER HERMANOS S.A.', semana: 'ACT SEM 47', aTiempo: 19, pendiente: 4, atrasada: 5, inFull: 22, parcial: 6 }
+    ];
+
+    const OTIF_HISTORICO_2026 = {
+      meses: ['Feb 2026', 'Mar 2026', 'Abr 2026', 'May 2026', 'Jun 2026', 'Jul 2026', 'Ago 2026', 'Sep 2026', 'Oct 2026', 'Nov 2026'],
+      aTiempo: [68, 74, 82, 79, 88, 92, 85, 94, 102, 96],
+      atrasada: [14, 16, 12, 18, 15, 13, 17, 14, 15, 11],
+      pendiente: [5, 6, 8, 7, 9, 10, 12, 11, 14, 19]
+    };
+
+    // Dataset Vista 5: Mantención Mayor 26 (OC MMLP26)
+    const MTTO_DATA = [
+      { oc: 'MMLP26-0101', fechaEnvio: '2026-10-12', proveedor: 'METSO OUTOTEC', articulo: 'MM-4012', descripcion: 'REVESTIMIENTO CHANCADOR CONO HP500', cant: 12, fechaEntrega: '2026-11-20', validacionSAE: 'Validada 22-Nov', ultRecepcion: '2026-11-21', prioridad: '1. Alta Prioridad Mtto Mayor', gotruck: 'Recepcionado en Faena', semana: 'ACT SEM 48', accion: 'Recibido en SAE', onTime: true, inFull: true },
+      { oc: 'MMLP26-0104', fechaEnvio: '2026-10-14', proveedor: 'KSB CHILE S.A.', articulo: 'MM-4088', descripcion: 'EJE PRINCIPAL BOMBA PULPA 10X8', cant: 2, fechaEntrega: '2026-11-25', validacionSAE: 'En Tránsito', ultRecepcion: '2026-12-01', prioridad: '1. Alta Prioridad Mtto Mayor', gotruck: 'En Tránsito SAE', semana: 'ACT SEM 48', accion: 'En Gestion', onTime: true, inFull: true },
+      { oc: 'MMLP26-0109', fechaEnvio: '2026-10-15', proveedor: 'FINNING CHILE S.A.', articulo: 'MM-4105', descripcion: 'CONJUNTO ENGRANAJE MANDO FINAL', cant: 4, fechaEntrega: '2026-11-18', validacionSAE: 'Atraso Prov.', ultRecepcion: 'Pendiente', prioridad: '1. Alta Prioridad Mtto Mayor', gotruck: 'Pendiente Proveedor', semana: 'ACT SEM 47', accion: 'Sin Respuesta', onTime: false, inFull: false },
+      { oc: 'MMLP26-0112', fechaEnvio: '2026-10-18', proveedor: 'KUPFER HERMANOS S.A.', articulo: 'MM-4120', descripcion: 'MANGUERA ALTA PRESION 2" X 6M', cant: 16, fechaEntrega: '2026-11-22', validacionSAE: 'Entrega Parcial', ultRecepcion: '2026-11-24', prioridad: '1.2 Alta Prioridad Mtto Mayor', gotruck: 'Entrega Parcial', semana: 'ACT SEM 47', accion: 'Pendiente', onTime: false, inFull: false },
+      { oc: 'MMLP26-0118', fechaEnvio: '2026-10-20', proveedor: 'TEC S.A.', articulo: 'MM-4144', descripcion: 'RODAMIENTO RODILLOS CONICOS 32228', cant: 8, fechaEntrega: '2026-11-28', validacionSAE: 'Validada 27-Nov', ultRecepcion: '2026-11-27', prioridad: '1.2 Alta Prioridad Mtto Mayor', gotruck: 'Recepcionado en Faena', semana: 'ACT SEM 48', accion: 'Con Respuesta/Entregado', onTime: true, inFull: true },
+      { oc: 'MMLP26-0123', fechaEnvio: '2026-10-22', proveedor: 'COMERCIAL EASY IMPORT SPA', articulo: 'MM-4169', descripcion: 'VALVULA CUCHILLA 12" NEUMATICA', cant: 6, fechaEntrega: '2026-11-15', validacionSAE: 'Sin Respuesta', ultRecepcion: 'Pendiente', prioridad: '1. Alta Prioridad Mtto Mayor', gotruck: 'Pendiente Proveedor', semana: 'ACT SEM 45', accion: 'Sin Respuesta', onTime: false, inFull: false },
+      { oc: 'MMLP26-0129', fechaEnvio: '2026-10-25', proveedor: 'VANTECH CHILE SPA', articulo: 'MM-4190', descripcion: 'KIT EMPAQUETADURAS TURBINA', cant: 5, fechaEntrega: '2026-11-29', validacionSAE: 'Validada 28-Nov', ultRecepcion: '2026-11-28', prioridad: '1. Alta Prioridad Mtto Mayor', gotruck: 'Recepcionado en Faena', semana: 'ACT SEM 48', accion: 'Recibido en SAE', onTime: true, inFull: true },
+      { oc: 'MMLP26-0135', fechaEnvio: '2026-10-26', proveedor: 'H-E PARTS INTERNATIONAL CHILE SPA', articulo: 'MM-4210', descripcion: 'PASADOR ARTICULACION PALA', cant: 4, fechaEntrega: '2026-11-19', validacionSAE: 'Sin Respuesta', ultRecepcion: 'Pendiente', prioridad: '1. Alta Prioridad Mtto Mayor', gotruck: 'Pendiente Proveedor', semana: 'ACT SEM 45', accion: 'Sin Respuesta', onTime: false, inFull: true },
+      { oc: 'MMLP26-0140', fechaEnvio: '2026-10-28', proveedor: 'PROESTAKIS INTERNATIONAL', articulo: 'MM-4233', descripcion: 'BOMBA LUBRICACION CENTRALIZADA', cant: 3, fechaEntrega: '2026-12-02', validacionSAE: 'En Tránsito', ultRecepcion: '2026-12-02', prioridad: '1.2 Alta Prioridad Mtto Mayor', gotruck: 'En Tránsito SAE', semana: 'ACT SEM 48', accion: 'En Gestion', onTime: true, inFull: true },
+      { oc: 'MMLP26-0146', fechaEnvio: '2026-11-01', proveedor: 'RELIPER S.A.', articulo: 'MM-4251', descripcion: 'KIT PERNOS ALTA RESISTENCIA A490', cant: 200, fechaEntrega: '2026-11-30', validacionSAE: 'Validada 29-Nov', ultRecepcion: '2026-11-29', prioridad: '1.2 Alta Prioridad Mtto Mayor', gotruck: 'Recepcionado en Faena', semana: 'ACT SEM 44', accion: 'Con Respuesta/Entregado', onTime: true, inFull: true },
+      { oc: 'MMLP26-0152', fechaEnvio: '2026-11-03', proveedor: 'ABASTECEDORES DE MATERIALES TERMICOS S A', articulo: 'MM-4277', descripcion: 'MANTA CERAMICA AISLANTE 1260°C', cant: 20, fechaEntrega: '2026-11-26', validacionSAE: 'Entrega Parcial', ultRecepcion: '2026-11-27', prioridad: '1.2 Alta Prioridad Mtto Mayor', gotruck: 'Entrega Parcial', semana: 'ACT SEM 44', accion: 'Pendiente', onTime: true, inFull: false },
+      { oc: 'MMLP26-0158', fechaEnvio: '2026-11-05', proveedor: 'LINKES CHILE S.A', articulo: 'MM-4290', descripcion: 'VALVULA SOLENOIDE 24VDC PARKER', cant: 10, fechaEntrega: '2026-12-03', validacionSAE: 'Validada 02-Dic', ultRecepcion: '2026-12-02', prioridad: '1. Alta Prioridad Mtto Mayor', gotruck: 'Recepcionado en Faena', semana: 'ACT SEM 48', accion: 'Recibido en SAE', onTime: true, inFull: true }
+    ];
+
+    // =========================================================================
+    // 2. ESTADO GLOBAL Y REGISTRO DE INSTANCIAS CHART.JS
+    // =========================================================================
+    let currentView = 'activacion';
+    const charts = {};
+
+    const VIEW_TITLES = {
+      activacion: 'Dashboard Activación',
+      embudo: 'Embudo de Estados',
+      proveedor: 'KPI Proveedor — 3 Semanas Sin Respuesta',
+      otif: 'OTIF 2026',
+      mantencion: 'Mantención Mayor 26 (OC MMLP26)'
+    };
+
+    const PALETTE = {
+      navy: '#003057',
+      blue: '#2563EB',
+      cyan: '#06B6D4',
+      emerald: '#10B981',
+      amber: '#F59E0B',
+      rose: '#EF4444',
+      slate: '#64748B',
+      indigo: '#4F46E5'
+    };
+
+    // Helper para destruir y recrear gráficos de forma segura
+    function createOrUpdateChart(id, config) {
+      const canvas = document.getElementById(id);
+      if (!canvas) return;
+      if (charts[id]) {
+        charts[id].destroy();
+      }
+      charts[id] = new Chart(canvas.getContext('2d'), config);
+    }
+
+    // Toast visual
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const colors = {
+        info: 'bg-slate-900 text-white border-slate-700',
+        success: 'bg-emerald-700 text-white border-emerald-600',
+        warning: 'bg-amber-600 text-white border-amber-500'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-lg text-xs font-semibold flex items-center gap-2 transition-all duration-300 ${colors[type] || colors.info}`;
+      el.innerHTML = `<i data-lucide="info" class="w-4 h-4"></i><span>${message}</span>`;
+      container.appendChild(el);
+      lucide.createIcons();
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 300);
+      }, 2600);
+    }
+
+    // =========================================================================
+    // 3. AUTENTICACIÓN SIMULADA Y NAVEGACIÓN
+    // =========================================================================
+    document.getElementById('profileSelect').addEventListener('change', (e) => {
+      const emailInput = document.getElementById('loginEmail');
+      if (e.target.value === 'admin') {
+        emailInput.value = 'gestion.kpi@transportessae.cl';
+      } else {
+        emailInput.value = 'operaciones@hmcmichilla.cl';
+      }
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('loginSubmitBtn');
+      const loader = document.getElementById('loginLoader');
+      const profile = document.getElementById('profileSelect').value;
+      const email = document.getElementById('loginEmail').value;
+
+      btn.disabled = true;
+      btn.classList.add('opacity-70', 'cursor-not-allowed');
+      loader.classList.remove('hidden');
+
+      setTimeout(() => {
+        document.getElementById('userNameBadge').textContent = profile === 'admin' ? 'Admin: Transportes SAE' : 'Cliente: HMC Michilla';
+        document.getElementById('userRoleBadge').textContent = email;
+        document.getElementById('userAvatar').textContent = profile === 'admin' ? 'SAE' : 'HM';
+
+        document.getElementById('loginScreen').classList.add('hidden');
+        document.getElementById('appShell').classList.remove('hidden');
+
+        btn.disabled = false;
+        btn.classList.remove('opacity-70', 'cursor-not-allowed');
+        loader.classList.add('hidden');
+
+        switchView('activacion');
+        showToast('Sesión iniciada correctamente', 'success');
+      }, 750);
+    });
+
+    function logout() {
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+      toggleMobileSidebar(false);
+      showToast('Sesión cerrada', 'info');
+    }
+
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    }
+
+    function switchView(viewName) {
+      currentView = viewName;
+      document.getElementById('topbarTitle').textContent = VIEW_TITLES[viewName];
+
+      // Ocultar todas las vistas y mostrar activa
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`view-${viewName}`).classList.remove('hidden');
+
+      // Estilos botón sidebar
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-blue-600', 'text-white', 'shadow-sm');
+        btn.classList.add('text-slate-300', 'hover:bg-slate-800', 'hover:text-white');
+      });
+      const activeBtn = document.getElementById(`nav-${viewName}`);
+      activeBtn.classList.add('bg-blue-600', 'text-white', 'shadow-sm');
+      activeBtn.classList.remove('text-slate-300', 'hover:bg-slate-800', 'hover:text-white');
+
+      toggleMobileSidebar(false);
+
+      // Renderizar vista activa (garantiza correcto resize de Chart.js)
+      if (viewName === 'activacion') renderView1();
+      if (viewName === 'embudo') renderView2();
+      if (viewName === 'proveedor') renderView3();
+      if (viewName === 'otif') renderView4();
+      if (viewName === 'mantencion') renderView5();
+    }
+
+    // =========================================================================
+    // 4. HELPERS DE BADGES
+    // =========================================================================
+    function priorityBadge(p) {
+      if (p.includes('Alta')) return `<span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200 whitespace-nowrap">${p}</span>`;
+      if (p.includes('Mediana')) return `<span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap">${p}</span>`;
+      return `<span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200 whitespace-nowrap">${p}</span>`;
+    }
+
+    function statusBadge(s) {
+      if (s.includes('Recibido') || s.includes('Entregado') || s.includes('En Plazo')) {
+        return `<span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">${s}</span>`;
+      }
+      if (s.includes('Sin Respuesta') || s.includes('Cancelar')) {
+        return `<span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 whitespace-nowrap">${s}</span>`;
+      }
+      return `<span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-200 whitespace-nowrap">${s}</span>`;
+    }
+
+    // =========================================================================
+    // 5. RENDER VISTA 1 — DASHBOARD ACTIVACIÓN
+    // =========================================================================
+    function getFilteredView1() {
+      const fPrio = document.getElementById('v1-prioridad').value;
+      const fSem = document.getElementById('v1-semana').value;
+      const fAcc = document.getElementById('v1-accion').value;
+      const fCrit = document.getElementById('v1-criticidad').value;
+      const fPunt = document.getElementById('v1-puntaje').value;
+      const q = document.getElementById('v1-search').value.trim().toLowerCase();
+
+      return ACTIVACION_DATA.filter(r => {
+        if (fPrio !== 'ALL' && r.prioridad !== fPrio) return false;
+        if (fSem !== 'ALL' && r.semana !== fSem) return false;
+        if (fAcc !== 'ALL' && r.accion !== fAcc) return false;
+        if (fCrit !== 'ALL' && r.criticidad !== fCrit) return false;
+        if (fPunt !== 'ALL' && String(r.puntaje) !== fPunt) return false;
+        if (q && !(r.oc.toLowerCase().includes(q) || r.descripcion.toLowerCase().includes(q) || r.proveedor.toLowerCase().includes(q))) return false;
+        return true;
+      });
+    }
+
+    function resetView1Filters() {
+      ['v1-prioridad', 'v1-semana', 'v1-accion', 'v1-criticidad', 'v1-puntaje'].forEach(id => document.getElementById(id).value = 'ALL');
+      document.getElementById('v1-search').value = '';
+      renderView1();
+      showToast('Filtros restablecidos', 'info');
+    }
+
+    function renderSummaryCharts(data, prefix) {
+      // 1. Dona Acción SAE
+      const accionCounts = {};
+      data.forEach(r => { accionCounts[r.accion] = (accionCounts[r.accion] || 0) + 1; });
+      const accionLabels = Object.keys(accionCounts);
+      const accionVals = Object.values(accionCounts);
+
+      createOrUpdateChart(`${prefix}-chart-accion`, {
+        type: 'doughnut',
+        data: {
+          labels: accionLabels,
+          datasets: [{
+            data: accionVals,
+            backgroundColor: [PALETTE.navy, PALETTE.blue, PALETTE.emerald, PALETTE.amber, PALETTE.rose, PALETTE.cyan, PALETTE.slate],
+            borderWidth: 2,
+            borderColor: '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '62%',
+          plugins: {
+            legend: { position: 'right', labels: { boxWidth: 10, font: { size: 10, family: 'Inter' } } }
+          }
+        }
+      });
+
+      // 2. Dona Original vs Pendiente
+      const totalOrig = data.reduce((s, r) => s + r.orig, 0);
+      const totalPend = data.reduce((s, r) => s + r.pend, 0);
+      const totalEntregado = Math.max(0, totalOrig - totalPend);
+
+      createOrUpdateChart(`${prefix}-chart-origpend`, {
+        type: 'doughnut',
+        data: {
+          labels: ['Entregado / Avanzado', 'Pendiente'],
+          datasets: [{
+            data: [totalEntregado, totalPend],
+            backgroundColor: [PALETTE.emerald, PALETTE.amber],
+            borderWidth: 2,
+            borderColor: '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '65%',
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11, family: 'Inter' } } }
+          }
+        }
+      });
+
+      // 3. Columnas Pendiente por Prioridad
+      const prioOrder = ['1. Alta Prioridad', '2. Mediana Prioridad', '3. Baja Prioridad'];
+      const prioVals = prioOrder.map(p => data.filter(r => r.prioridad === p).reduce((s, r) => s + r.pend, 0));
+
+      createOrUpdateChart(`${prefix}-chart-prioridad`, {
+        type: 'bar',
+        data: {
+          labels: ['Alta', 'Mediana', 'Baja'],
+          datasets: [{
+            label: 'Cant. Pendiente',
+            data: prioVals,
+            backgroundColor: [PALETTE.rose, PALETTE.amber, PALETTE.blue],
+            borderRadius: 6,
+            maxBarThickness: 42
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, grid: { color: '#f1f5f9' }, ticks: { font: { size: 10 } } },
+            x: { grid: { display: false }, ticks: { font: { size: 11, weight: '600' } } }
+          }
+        }
+      });
+    }
+
+    function renderView1() {
+      const data = getFilteredView1();
+      const totalLineas = data.length;
+      const totalOrig = data.reduce((s, r) => s + r.orig, 0);
+      const totalPend = data.reduce((s, r) => s + r.pend, 0);
+      const avancePct = totalOrig > 0 ? (((totalOrig - totalPend) / totalOrig) * 100).toFixed(1) : '0.0';
+
+      document.getElementById('v1-kpi-lineas').textContent = totalLineas.toLocaleString('es-CL');
+      document.getElementById('v1-kpi-orig').textContent = totalOrig.toLocaleString('es-CL');
+      document.getElementById('v1-kpi-pend').textContent = totalPend.toLocaleString('es-CL');
+      document.getElementById('v1-kpi-avance').textContent = `${avancePct}%`;
+      document.getElementById('v1-table-count').textContent = `Mostrando ${totalLineas} registros`;
+
+      const tbody = document.getElementById('v1-table-body');
+      if (data.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-slate-400">No se encontraron órdenes con los filtros aplicados.</td></tr>`;
+      } else {
+        tbody.innerHTML = data.map(r => `
+          <tr class="hover:bg-blue-50/40 transition-colors">
+            <td class="py-2.5 px-3.5 font-bold text-[#003057] whitespace-nowrap">${r.oc}</td>
+            <td class="py-2.5 px-3.5 whitespace-nowrap text-slate-600">${r.fechaEntrega}</td>
+            <td class="py-2.5 px-3.5">${priorityBadge(r.prioridad)}</td>
+            <td class="py-2.5 px-3.5 font-medium text-slate-800 min-w-[200px]">${r.descripcion}</td>
+            <td class="py-2.5 px-3.5 text-slate-600 min-w-[170px]">${r.proveedor}</td>
+            <td class="py-2.5 px-3.5 whitespace-nowrap font-medium text-slate-700">${r.forecast}</td>
+            <td class="py-2.5 px-3.5 text-slate-500 min-w-[170px]">${r.comentarioAnt}</td>
+            <td class="py-2.5 px-3.5">${statusBadge(r.estadoSem)}</td>
+          </tr>
+        `).join('');
+      }
+
+      renderSummaryCharts(data, 'v1');
+    }
+
+    // =========================================================================
+    // 6. RENDER VISTA 2 — EMBUDO DE ESTADOS
+    // =========================================================================
+    function resetView2Filters() {
+      ['v2-prioridad', 'v2-semana', 'v2-criticidad'].forEach(id => document.getElementById(id).value = 'ALL');
+      renderView2();
+      showToast('Filtros restablecidos', 'info');
+    }
+
+    function renderView2() {
+      const fPrio = document.getElementById('v2-prioridad').value;
+      const fSem = document.getElementById('v2-semana').value;
+      const fCrit = document.getElementById('v2-criticidad').value;
+
+      const data = ACTIVACION_DATA.filter(r => {
+        if (fPrio !== 'ALL' && r.prioridad !== fPrio) return false;
+        if (fSem !== 'ALL' && r.semana !== fSem) return false;
+        if (fCrit !== 'ALL' && r.criticidad !== fCrit) return false;
+        return true;
+      });
+
+      const estadosOrden = [
+        { key: 'B. Sin Entrega/Fecha Futura', color: 'from-[#003057] to-[#0b4a7d]' },
+        { key: 'C2. Sin entrega/Fecha Pasada No Activado', color: 'from-rose-600 to-rose-500' },
+        { key: 'A1. Linea Entrega Total s/ingreso SAP', color: 'from-emerald-600 to-emerald-500' },
+        { key: 'C1. Sin entrega/Fecha Pasada Activado', color: 'from-blue-600 to-blue-500' },
+        { key: 'A2. Entrega Parcial/Fecha futura', color: 'from-amber-500 to-amber-400' },
+        { key: 'D2. Cancelar OC', color: 'from-slate-600 to-slate-500' },
+        { key: 'D1. Cancelar Línea', color: 'from-slate-400 to-slate-500' }
+      ];
+
+      const counts = estadosOrden.map(e => ({
+        ...e,
+        count: data.filter(r => r.estadoLinea === e.key).length
+      })).sort((a, b) => b.count - a.count);
+
+      const total = data.length;
+      const maxCount = Math.max(...counts.map(c => c.count), 1);
+      document.getElementById('v2-total-badge').textContent = `Total: ${total} líneas`;
+
+      const container = document.getElementById('v2-funnel-container');
+      container.innerHTML = counts.map(item => {
+        const pctTotal = total > 0 ? ((item.count / total) * 100).toFixed(1) : '0.0';
+        const widthPct = Math.max(24, Math.round((item.count / maxCount) * 100));
+        return `
+          <div class="flex flex-col items-center">
+            <div class="w-full flex items-center justify-between text-xs mb-1 px-1">
+              <span class="font-semibold text-slate-700 truncate">${item.key}</span>
+              <span class="font-bold text-slate-900 ml-2 whitespace-nowrap">${item.count} <span class="text-slate-400 font-normal">(${pctTotal}%)</span></span>
+            </div>
+            <div class="w-full flex justify-center">
+              <div class="h-10 rounded-xl bg-gradient-to-r ${item.color} text-white flex items-center justify-center text-xs font-bold shadow-sm transition-all duration-500" style="width: ${item.count === 0 ? 18 : widthPct}%">
+                ${item.count} líneas • ${pctTotal}%
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      renderSummaryCharts(data, 'v2');
+    }
+
+    // =========================================================================
+    // 7. RENDER VISTA 3 — KPI PROVEEDOR
+    // =========================================================================
+    function getFilteredView3() {
+      const fPrio = document.getElementById('v3-prioridad').value;
+      const fPunt = document.getElementById('v3-puntaje').value;
+      const fSem = document.getElementById('v3-semana').value;
+      const fAcc = document.getElementById('v3-accion').value;
+      const fEst = document.getElementById('v3-estado').value;
+
+      return KPI_PROVEEDOR_DATA.filter(r => {
+        if (fPrio !== 'ALL' && r.prioridad !== fPrio) return false;
+        if (fPunt !== 'ALL' && String(r.puntaje) !== fPunt) return false;
+        if (fSem !== 'ALL' && r.semana !== fSem) return false;
+        if (fAcc !== 'ALL' && r.accion !== fAcc) return false;
+        if (fEst !== 'ALL' && r.estado !== fEst) return false;
+        return true;
+      });
+    }
+
+    function resetView3Filters() {
+      ['v3-prioridad', 'v3-puntaje', 'v3-semana', 'v3-accion', 'v3-estado'].forEach(id => document.getElementById(id).value = 'ALL');
+      renderView3();
+      showToast('Filtros restablecidos', 'info');
+    }
+
+    function renderView3() {
+      const data = getFilteredView3();
+      document.getElementById('v3-table-count').textContent = `${data.length} proveedores en seguimiento`;
+
+      createOrUpdateChart('v3-chart-proveedores', {
+        type: 'bar',
+        data: {
+          labels: data.map(r => r.proveedor),
+          datasets: [{
+            label: 'Recuento Acción SAE',
+            data: data.map(r => r.recuento),
+            backgroundColor: data.map(r => r.criticidad === 'CRÍTICO' ? PALETTE.rose : PALETTE.navy),
+            borderRadius: 6,
+            barThickness: 22
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { beginAtZero: true, grid: { color: '#f1f5f9' }, ticks: { stepSize: 2, font: { size: 11 } } },
+            y: { grid: { display: false }, ticks: { font: { size: 10, weight: '600' } } }
+          }
+        }
+      });
+
+      const tbody = document.getElementById('v3-table-body');
+      if (data.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="py-10 text-center text-slate-400">Sin proveedores para los filtros seleccionados.</td></tr>`;
+      } else {
+        tbody.innerHTML = data.map(r => `
+          <tr class="hover:bg-slate-50 transition-colors">
+            <td class="py-3 px-3.5 font-semibold text-slate-600 whitespace-nowrap">${r.semana}</td>
+            <td class="py-3 px-3.5 font-medium text-slate-900">${r.proveedor}</td>
+            <td class="py-3 px-3.5 text-center font-extrabold text-[#003057]">${r.recuento}</td>
+            <td class="py-3 px-3.5 text-center">
+              <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold ${r.criticidad === 'CRÍTICO' ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-slate-100 text-slate-600 border border-slate-200'}">
+                ${r.criticidad}
+              </span>
+            </td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    // =========================================================================
+    // 8. RENDER VISTA 4 — OTIF 2026
+    // =========================================================================
+    function resetView4Filters() {
+      ['v4-entrega', 'v4-productos', 'v4-semana'].forEach(id => document.getElementById(id).value = 'ALL');
+      renderView4();
+      showToast('Filtros restablecidos', 'info');
+    }
+
+    function renderMiniDonut(id, pct, color) {
+      createOrUpdateChart(id, {
+        type: 'doughnut',
+        data: {
+          datasets: [{
+            data: [pct, Math.max(0, 100 - pct)],
+            backgroundColor: [color, '#E2E8F0'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '72%',
+          plugins: { legend: { display: false }, tooltip: { enabled: false } }
+        }
+      });
+    }
+
+    function renderView4() {
+      const fEnt = document.getElementById('v4-entrega').value;
+      const fProd = document.getElementById('v4-productos').value;
+      const fSem = document.getElementById('v4-semana').value;
+
+      let filtered = OTIF_PROVEEDORES_DATA.filter(r => fSem === 'ALL' || r.semana === fSem);
+
+      // Recalcular métricas OTIF dinámicas según filtros
+      let sumATiempo = filtered.reduce((s, r) => s + r.aTiempo, 0);
+      let sumPend = filtered.reduce((s, r) => s + r.pendiente, 0);
+      let sumAtras = filtered.reduce((s, r) => s + r.atrasada, 0);
+      let sumInFull = filtered.reduce((s, r) => s + r.inFull, 0);
+      let sumParcial = filtered.reduce((s, r) => s + r.parcial, 0);
+
+      let otPct = (sumATiempo + sumAtras + sumPend) > 0 ? (sumATiempo / (sumATiempo + sumAtras + sumPend)) * 100 : 0;
+      let ifPct = (sumInFull + sumParcial) > 0 ? (sumInFull / (sumInFull + sumParcial)) * 100 : 0;
+
+      // Ajuste realista cuando se filtra por estado específico
+      if (fEnt === 'A Tiempo') otPct = 100;
+      if (fEnt === 'Atrasada' || fEnt === 'Pendiente') otPct = 0;
+      if (fProd === 'In Full') ifPct = 100;
+      if (fProd === 'Parcial') ifPct = 0;
+
+      // Valores base exactos del requerimiento cuando no hay filtros activos
+      if (fEnt === 'ALL' && fProd === 'ALL' && fSem === 'ALL') {
+        otPct = 81.5;
+        ifPct = 84.6;
+      }
+      const otifPct = (fEnt === 'ALL' && fProd === 'ALL' && fSem === 'ALL') ? 74.2 : Number(((otPct * ifPct) / 100).toFixed(1));
+
+      document.getElementById('v4-val-otif').textContent = `${otifPct.toFixed(1)}%`;
+      document.getElementById('v4-val-ot').textContent = `${otPct.toFixed(1)}%`;
+      document.getElementById('v4-val-if').textContent = `${ifPct.toFixed(1)}%`;
+
+      renderMiniDonut('v4-donut-otif', otifPct, PALETTE.navy);
+      renderMiniDonut('v4-donut-ot', otPct, PALETTE.blue);
+      renderMiniDonut('v4-donut-if', ifPct, PALETTE.emerald);
+
+      // Barras horizontales agrupadas Top 10 Proveedores
+      const datasetsProv = [];
+      if (fEnt === 'ALL' || fEnt === 'A Tiempo') {
+        datasetsProv.push({ label: 'A Tiempo', data: filtered.map(r => r.aTiempo), backgroundColor: PALETTE.emerald, borderRadius: 4 });
+      }
+      if (fEnt === 'ALL' || fEnt === 'Pendiente') {
+        datasetsProv.push({ label: 'Pendiente', data: filtered.map(r => r.pendiente), backgroundColor: PALETTE.amber, borderRadius: 4 });
+      }
+      if (fEnt === 'ALL' || fEnt === 'Atrasada') {
+        datasetsProv.push({ label: 'Atrasada', data: filtered.map(r => r.atrasada), backgroundColor: PALETTE.rose, borderRadius: 4 });
+      }
+
+      createOrUpdateChart('v4-chart-proveedores', {
+        type: 'bar',
+        data: {
+          labels: filtered.map(r => r.proveedor),
+          datasets: datasetsProv
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 10, font: { size: 11 } } }
+          },
+          scales: {
+            x: { stacked: true, grid: { color: '#f1f5f9' }, ticks: { font: { size: 10 } } },
+            y: { stacked: true, grid: { display: false }, ticks: { font: { size: 10, weight: '600' } } }
+          }
+        }
+      });
+
+      // Área apilada Histórico 2026
+      const datasetsHist = [];
+      if (fEnt === 'ALL' || fEnt === 'A Tiempo') {
+        datasetsHist.push({ label: 'A Tiempo', data: OTIF_HISTORICO_2026.aTiempo, borderColor: PALETTE.emerald, backgroundColor: 'rgba(16, 185, 129, 0.25)', fill: true, tension: 0.35 });
+      }
+      if (fEnt === 'ALL' || fEnt === 'Atrasada') {
+        datasetsHist.push({ label: 'Atrasada', data: OTIF_HISTORICO_2026.atrasada, borderColor: PALETTE.rose, backgroundColor: 'rgba(239, 68, 68, 0.25)', fill: true, tension: 0.35 });
+      }
+      if (fEnt === 'ALL' || fEnt === 'Pendiente') {
+        datasetsHist.push({ label: 'Pendiente', data: OTIF_HISTORICO_2026.pendiente, borderColor: PALETTE.amber, backgroundColor: 'rgba(245, 158, 11, 0.25)', fill: true, tension: 0.35 });
+      }
+
+      createOrUpdateChart('v4-chart-historico', {
+        type: 'line',
+        data: {
+          labels: OTIF_HISTORICO_2026.meses,
+          datasets: datasetsHist
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 10, font: { size: 11 } } }
+          },
+          scales: {
+            y: { stacked: true, beginAtZero: true, grid: { color: '#f1f5f9' }, ticks: { font: { size: 10 } } },
+            x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // 9. RENDER VISTA 5 — MANTENCIÓN MAYOR 26 (OC MMLP26)
+    // =========================================================================
+    function getFilteredView5() {
+      const fPrio = document.getElementById('v5-prioridad').value;
+      const fGo = document.getElementById('v5-gotruck').value;
+      const fSem = document.getElementById('v5-semana').value;
+      const fAcc = document.getElementById('v5-accion').value;
+
+      return MTTO_DATA.filter(r => {
+        if (fPrio !== 'ALL' && r.prioridad !== fPrio) return false;
+        if (fGo !== 'ALL' && r.gotruck !== fGo) return false;
+        if (fSem !== 'ALL' && r.semana !== fSem) return false;
+        if (fAcc !== 'ALL' && r.accion !== fAcc) return false;
+        return true;
+      });
+    }
+
+    function resetView5Filters() {
+      ['v5-prioridad', 'v5-gotruck', 'v5-semana', 'v5-accion'].forEach(id => document.getElementById(id).value = 'ALL');
+      renderView5();
+      showToast('Filtros restablecidos', 'info');
+    }
+
+    function renderGauge(id, pct, color) {
+      createOrUpdateChart(id, {
+        type: 'doughnut',
+        data: {
+          datasets: [{
+            data: [pct, Math.max(0, 100 - pct)],
+            backgroundColor: [color, '#E2E8F0'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          rotation: -90,
+          circumference: 180,
+          cutout: '72%',
+          plugins: { legend: { display: false }, tooltip: { enabled: false } }
+        }
+      });
+    }
+
+    function renderView5() {
+      const data = getFilteredView5();
+      const total = data.length;
+      const pendientes = data.filter(r => r.gotruck === 'Pendiente Proveedor' || r.gotruck === 'Entrega Parcial').length;
+      const activadas = data.filter(r => r.gotruck !== 'Pendiente Proveedor').length;
+
+      document.getElementById('v5-kpi-pend').textContent = pendientes;
+      document.getElementById('v5-kpi-total').textContent = total;
+      document.getElementById('v5-kpi-act').textContent = activadas;
+      document.getElementById('v5-table-count').textContent = `${total} líneas OC MMLP26`;
+
+      // Dona Acción SAE
+      const accMap = {};
+      data.forEach(r => { accMap[r.accion] = (accMap[r.accion] || 0) + 1; });
+      createOrUpdateChart('v5-chart-accion', {
+        type: 'doughnut',
+        data: {
+          labels: Object.keys(accMap),
+          datasets: [{
+            data: Object.values(accMap),
+            backgroundColor: [PALETTE.emerald, PALETTE.blue, PALETTE.amber, PALETTE.rose, PALETTE.navy],
+            borderWidth: 2,
+            borderColor: '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '60%',
+          plugins: { legend: { position: 'right', labels: { boxWidth: 10, font: { size: 10 } } } }
+        }
+      });
+
+      // Tabla Mtto Mayor
+      const tbody = document.getElementById('v5-table-body');
+      if (data.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" class="py-10 text-center text-slate-400">Sin líneas para los filtros seleccionados.</td></tr>`;
+      } else {
+        tbody.innerHTML = data.map(r => `
+          <tr class="hover:bg-blue-50/40 transition-colors">
+            <td class="py-2.5 px-3 font-bold text-[#003057] whitespace-nowrap">${r.oc}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap text-slate-500">${r.fechaEnvio}</td>
+            <td class="py-2.5 px-3 font-medium text-slate-800 min-w-[140px]">${r.proveedor}</td>
+            <td class="py-2.5 px-3 font-mono text-[11px] text-slate-600 whitespace-nowrap">${r.articulo}</td>
+            <td class="py-2.5 px-3 text-slate-700 min-w-[180px]">${r.descripcion}</td>
+            <td class="py-2.5 px-3 text-center font-bold text-slate-900">${r.cant}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap text-slate-600">${r.fechaEntrega}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap">${statusBadge(r.validacionSAE)}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap text-slate-600">${r.ultRecepcion}</td>
+          </tr>
+        `).join('');
+      }
+
+      // Proveedores Sin Respuesta (Mtto Mayor)
+      const sinRespMap = {};
+      data.filter(r => r.accion === 'Sin Respuesta' || r.accion === 'Pendiente').forEach(r => {
+        sinRespMap[r.proveedor] = (sinRespMap[r.proveedor] || 0) + 1;
+      });
+      createOrUpdateChart('v5-chart-sinresp', {
+        type: 'bar',
+        data: {
+          labels: Object.keys(sinRespMap),
+          datasets: [{
+            label: 'Líneas Pendientes/Sin Resp.',
+            data: Object.values(sinRespMap),
+            backgroundColor: PALETTE.rose,
+            borderRadius: 6,
+            barThickness: 20
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { beginAtZero: true, ticks: { stepSize: 1, font: { size: 10 } }, grid: { color: '#f1f5f9' } },
+            y: { grid: { display: false }, ticks: { font: { size: 10, weight: '600' } } }
+          }
+        }
+      });
+
+      // Gauges OTIF / OT / IF Mtto
+      const countOT = data.filter(r => r.onTime).length;
+      const countIF = data.filter(r => r.inFull).length;
+      const countOTIF = data.filter(r => r.onTime && r.inFull).length;
+
+      const pctOT = total > 0 ? Math.round((countOT / total) * 100) : 0;
+      const pctIF = total > 0 ? Math.round((countIF / total) * 100) : 0;
+      const pctOTIF = total > 0 ? Math.round((countOTIF / total) * 100) : 0;
+
+      document.getElementById('v5-val-otif').textContent = `${pctOTIF}%`;
+      document.getElementById('v5-val-ot').textContent = `${pctOT}%`;
+      document.getElementById('v5-val-if').textContent = `${pctIF}%`;
+
+      renderGauge('v5-gauge-otif', pctOTIF, PALETTE.navy);
+      renderGauge('v5-gauge-ot', pctOT, PALETTE.blue);
+      renderGauge('v5-gauge-if', pctIF, PALETTE.emerald);
+
+      // Unidad de Análisis
+      createOrUpdateChart('v5-chart-analisis', {
+        type: 'bar',
+        data: {
+          labels: ['In-Full & On Time', 'In-Full', 'On-Time'],
+          datasets: [{
+            data: [countOTIF, countIF, countOT],
+            backgroundColor: [PALETTE.navy, PALETTE.emerald, PALETTE.blue],
+            borderRadius: 6,
+            maxBarThickness: 36
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, ticks: { stepSize: 2, font: { size: 10 } }, grid: { color: '#f1f5f9' } },
+            x: { grid: { display: false }, ticks: { font: { size: 10, weight: '600' } } }
+          }
+        }
+      });
+
+      // Estado Líneas GoTruck
+      const goOrder = ['Recepcionado en Faena', 'En Tránsito SAE', 'Pendiente Proveedor', 'Entrega Parcial'];
+      const goVals = goOrder.map(g => data.filter(r => r.gotruck === g).length);
+      createOrUpdateChart('v5-chart-gotruck', {
+        type: 'bar',
+        data: {
+          labels: goOrder,
+          datasets: [{
+            data: goVals,
+            backgroundColor: [PALETTE.emerald, PALETTE.blue, PALETTE.rose, PALETTE.amber],
+            borderRadius: 6,
+            barThickness: 18
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { beginAtZero: true, ticks: { stepSize: 1, font: { size: 10 } }, grid: { color: '#f1f5f9' } },
+            y: { grid: { display: false }, ticks: { font: { size: 10, weight: '600' } } }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // 10. EXPORTAR CSV DE LA VISTA ACTIVA
+    // =========================================================================
+    function exportCurrentViewCSV() {
+      let headers = [];
+      let rows = [];
+      let filename = `HMC_Michilla_${currentView}_2026.csv`;
+
+      if (currentView === 'activacion' || currentView === 'embudo') {
+        const data = currentView === 'activacion' ? getFilteredView1() : ACTIVACION_DATA;
+        headers = ['N_OC', 'Fecha_Entrega', 'Prioridad', 'Descripcion', 'Proveedor', 'Forecast', 'Comentarios_Sem_Ant', 'Estado_Sem_Actual', 'Semana', 'Accion_SAE', 'Cant_Original', 'Cant_Pendiente'];
+        rows = data.map(r => [r.oc, r.fechaEntrega, r.prioridad, r.descripcion, r.proveedor, r.forecast, r.comentarioAnt, r.estadoSem, r.semana, r.accion, r.orig, r.pend]);
+      } else if (currentView === 'proveedor') {
+        const data = getFilteredView3();
+        headers = ['Semana', 'Proveedor', 'Recuento_Accion_SAE', 'Criticidad', 'Prioridad', 'Estado'];
+        rows = data.map(r => [r.semana, r.proveedor, r.recuento, r.criticidad, r.prioridad, r.estado]);
+      } else if (currentView === 'otif') {
+        headers = ['Proveedor', 'Semana', 'A_Tiempo', 'Pendiente', 'Atrasada', 'In_Full', 'Parcial'];
+        rows = OTIF_PROVEEDORES_DATA.map(r => [r.proveedor, r.semana, r.aTiempo, r.pendiente, r.atrasada, r.inFull, r.parcial]);
+      } else if (currentView === 'mantencion') {
+        const data = getFilteredView5();
+        headers = ['N_OC', 'Fecha_Envio', 'Proveedor', 'Articulo', 'Descripcion', 'Cant_Solicitada', 'Fecha_Entrega', 'Validacion_SAE', 'Ult_Recepcion', 'Estado_GoTruck'];
+        rows = data.map(r => [r.oc, r.fechaEnvio, r.proveedor, r.articulo, r.descripcion, r.cant, r.fechaEntrega, r.validacionSAE, r.ultRecepcion, r.gotruck]);
+      }
+
+      const csvContent = [
+        headers.join(';'),
+        ...rows.map(row => row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';'))
+      ].join('\n');
+
+      const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast(`Exportado: ${filename}`, 'success');
+    }
+
+    // Inicializar íconos Lucide al cargar
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
